@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大一的第一學期</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+/* Layout: phone frame; sticky status bar with five relationship meters (update only after each event ends); chat thread; reply choices docked at bottom; POV cards tinted; "late consequence" cards amber */
+:root{
+  --page:#dde2ea;--phone:#f6f7fa;--ink:#17202c;--muted:#5c6778;--line:#d2d8e1;
+  --accent:#3b54c4;--accent-ink:#ffffff;--accent-soft:#e2e7f9;--them:#e6eaf0;--card:#ffffff;
+  --pov:#f3ecfa;--pov-ink:#5b3a86;--late:#fbf1dc;--late-ink:#8a5a00;
+  --up:#1f8a5b;--down:#c23b3b;--av-bg:#e2e7f9;--sc-night:#1b2438;
+  --display:"Noto Serif TC","Songti TC",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0d1219;--phone:#151c26;--ink:#e4e9f0;--muted:#97a2b2;--line:#2a3545;
+    --accent:#8099ff;--accent-ink:#0d1219;--accent-soft:#212b45;--them:#222c3a;--card:#1c2532;
+    --pov:#2a2238;--pov-ink:#cdb4f2;--late:#2f2715;--late-ink:#f0c46a;--av-bg:#2a3550;--up:#55c892;--down:#f07a7a;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+.phone{max-width:430px;margin:0 auto;min-height:100%;background:var(--phone);display:flex;flex-direction:column}
+@media (min-width:520px){body{padding:24px 0}.phone{border-radius:28px;border:1px solid var(--line);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.12)}}
+.status{position:sticky;top:0;z-index:2;background:var(--phone);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-direction:column;gap:6px}
+.status .top{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;color:var(--muted)}
+.status .day{font-weight:700;color:var(--ink);font-size:1rem}
+.meters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.meter{font-size:.68rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.meter .lab{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease}
+.bar.self i{background:var(--pov-ink)}
+.app{padding:7px 16px;font-size:.8rem;font-weight:700;color:var(--muted);background:var(--them);display:flex;justify-content:space-between;gap:8px}
+.thread{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;display:flex;flex-direction:column;gap:2px;animation:pop .3s ease-out}
+.msg .who{font-size:.72rem;color:var(--muted);padding-left:4px}
+.msg .b{background:var(--them);padding:8px 12px;border-radius:4px 16px 16px 16px}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.me .b{background:var(--accent);color:var(--accent-ink);border-radius:16px 4px 16px 16px}
+.sys{align-self:center;max-width:92%;font-size:.8rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px;text-align:center;animation:pop .3s ease-out}
+.deltas{display:flex;gap:6px;flex-wrap:wrap;animation:pop .3s ease-out}
+.chip{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chip.up{color:var(--up)} .chip.down{color:var(--down)}
+.dock{position:sticky;bottom:0;background:var(--phone);border-top:1px solid var(--line);padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.dock .hint{font-size:.8rem;color:var(--muted)}
+.choice{font:inherit;font-size:.95rem;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.choice:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.povcard{background:var(--pov);color:var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;animation:pop .4s ease-out}
+.povcard .h{font-size:.78rem;font-weight:700;color:var(--pov-ink)}
+.latecard{background:var(--late);border-radius:14px;padding:10px 14px;font-size:.9rem;animation:pop .4s ease-out}
+.latecard .h{display:block;font-size:.75rem;font-weight:700;color:var(--late-ink)}
+.rulecard{background:var(--accent-soft);border-radius:14px;padding:12px 14px;animation:pop .3s ease-out;display:flex;flex-direction:column;gap:8px}
+.rulecard .h{font-size:.75rem;font-weight:700;color:var(--accent);display:block}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.intro{padding:28px 20px;display:flex;flex-direction:column;gap:14px}
+.intro h1,.intro h2{font-family:var(--display);font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+.intro h1{font-size:1.9rem}.intro h2{font-size:1.45rem}
+.intro p{margin:0;color:var(--muted)}
+.cast{display:flex;flex-direction:column;gap:8px}
+.cast div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.92rem}
+.special{background:var(--card);border:1.5px dashed var(--accent);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.special h3{margin:0;font-family:var(--display);font-size:1.15rem}
+.slot{display:flex;flex-direction:column;gap:6px}
+.slot .lab{font-size:.8rem;font-weight:700;color:var(--muted)}
+.pick{font:inherit;font-size:.92rem;text-align:left;background:var(--them);color:var(--ink);border:2px solid transparent;border-radius:10px;padding:7px 10px;cursor:pointer}
+.pick[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pick small{display:block;font-size:.78rem;margin-top:2px}
+.pick.good small{color:var(--up)} .pick.weak small{color:var(--down)}
+.list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.list li span{display:block;font-size:.72rem;font-weight:700;color:var(--pov-ink)}
+.list.rules li span{color:var(--accent)}
+.list.late li span{color:var(--late-ink)}
+.prompt{background:var(--them);border-radius:10px;padding:10px;font-size:.85rem;white-space:pre-wrap}
+.help{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding:12px 16px 18px}
+.help strong{color:var(--ink)}
+.scene{display:block;width:100%;height:auto;aspect-ratio:3/1;border-radius:16px;animation:pop .4s ease-out}
+.av{flex:none;display:block}
+.pxav{flex:none;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:9px;background:#3d3190}
+.pxav.sil{background:#2c376a}
+.pxscene{display:block;width:100%;height:auto;aspect-ratio:3/1;border-radius:16px;image-rendering:pixelated;image-rendering:crisp-edges;animation:pop .4s ease-out}
+.msg.has-av{flex-direction:row;align-items:flex-end;gap:6px;max-width:90%}
+.msg.has-av .col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.povcard .face{display:flex;align-items:center;gap:10px}
+.povcard .face small{font-size:.8rem;color:var(--pov-ink)}
+.cast div{display:flex;align-items:center;gap:10px}
+.meter .lab span:first-child{display:flex;align-items:center;gap:3px}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone"></div>
+<script>
+/* ───── 精細像素：一格一格畫，自動加陰影、亮面、外框與燈光抖色 ───── */
+const PXPAL={
+ wall:["#3b3768","#2e2a55","#4a4680"],wallTop:["#2e2a55","#26234a","#3b3768"],sky:["#1c2752","#151d40","#2a3a70"],moon:["#f7e8a0","#e0c96c","#fff8d6"],star:["#ffffff","#cfd8ff","#ffffff"],
+ frame:["#7c6cc4","#5a4c9c","#a08fe6"],sill:["#8d7dd6","#6a5bb0","#b3a5f0"],poster:["#d8d0f2","#b3a8dc","#f3efff"],mount:["#8f84c9","#6f64a8","#aaa0de"],sun:["#f2a65a","#d2843c","#ffc98a"],
+ floor:["#262247","#1d1a3a","#332e5c"],rug:["#5b3f7a","#46305f","#71529a"],bed:["#7a4d34","#5c3826","#97633f"],blanket:["#d9673a","#b04c26","#f08955"],stripe:["#f4c552","#d29f33","#ffe08a"],pillow:["#efe6d8","#c9bca8","#fffaf0"],
+ lamp:["#f4c552","#cf9a2f","#ffe48a"],pole:["#6d5b8f","#4e406b","#8c79b0"],plant:["#4fae63","#37874a","#7bd585"],pot:["#b5653f","#8c4a2c","#d6845a"],
+ skin:["#f2c39b","#d49a72","#ffdcbc"],youHair:["#2a1f3d","#1a1328","#40305c"],youShirt:["#4d9ad6","#346fa6","#78bdf0"],phone:["#20243a","#151829","#343a58"],screen:["#cfe8ff","#9cc8f2","#ffffff"],
+ eye:["#2a1d22"],hi:["#ffffff"],mouth:["#7a2e35"],tongue:["#e86a78"],blush:["#f39aa6"],tear:["#7cc8f5"],brow:["#3a2a2a"],glass:["#2a2a3a"],clip:["#ffd23f","#d9a91f","#fff08a"],
+ hairAn:["#2b2540","#1b1629","#463c63"],hairZhe:["#9a5a2c","#74401c","#c07c45"],hairYu:["#4a2c1f","#331d14","#6c4330"],hairRou:["#8a3f74","#662d55","#b0609a"],
+ shirtAn:["#4f7fd9","#3a5fb0","#78a2f0"],shirtZhe:["#f0a531","#c77f1c","#ffc766"],shirtYu:["#36b08f","#268a6e","#5fd2ae"],shirtRou:["#ea5f93","#c2456f","#ff8cb4"]
+};
+const FLAT=new Set(["eye","hi","mouth","tongue","blush","tear","brow","glass","star","screen"]);
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function hex2(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function dark(h,f){const c=hex2(h).map(v=>Math.round(v*f));return`rgb(${c})`;}
+class PX{
+  constructor(w,h){this.w=w;this.h=h;this.k=new Array(w*h).fill(null);this.o=new Array(w*h).fill(0);this.id=0;this.lights=[];}
+  obj(){return ++this.id;}
+  set(x,y,k,o){x=Math.round(x)+(this.tx||0);y=Math.round(y)+(this.ty||0);if(x<0||y<0||x>=this.w||y>=this.h)return;const i=y*this.w+x;this.k[i]=k;this.o[i]=o??this.id;}
+  rect(x,y,w,h,k,o){for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)this.set(i,j,k,o);}
+  ell(cx,cy,rx,ry,k,o,clip){for(let j=Math.floor(cy-ry);j<=cy+ry;j++)for(let i=Math.floor(cx-rx);i<=cx+rx;i++){const dx=(i+.5-cx)/rx,dy=(j+.5-cy)/ry;if(dx*dx+dy*dy<=1&&(!clip||clip(i,j)))this.set(i,j,k,o);}}
+  poly(pts,k,o){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);for(let j=Math.min(...ys);j<=Math.max(...ys);j++)for(let i=Math.min(...xs);i<=Math.max(...xs);i++){let inside=false;for(let a=0,b=pts.length-1;a<pts.length;b=a++){const[xa,ya]=pts[a],[xb,yb]=pts[b];if((ya>j+.5)!==(yb>j+.5)&&i+.5<(xb-xa)*(j+.5-ya)/(yb-ya)+xa)inside=!inside;}if(inside)this.set(i,j,k,o);}}
+  dots(list,k){const o=this.obj();list.forEach(([x,y])=>this.set(x,y,k,o));}
+  render(canvas,{outline=true,bevel=2,ink=null,inner=false,sat=1,sil=false,dim=false}={}){
+    const INK=ink?hex2(ink):null;
+    const {w,h}=this;canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");const img=ctx.createImageData(w,h);
+    const K=(x,y)=>x<0||y<0||x>=w||y>=h?null:this.k[y*w+x], O=(x,y)=>x<0||y<0||x>=w||y>=h?0:this.o[y*w+x];
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const k=K(x,y);let col=null;
+      if(k&&inner&&!FLAT.has(k)){const me=O(x,y);if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const n=O(x+a,y+b),nk=K(x+a,y+b);return n&&n<me&&nk&&!FLAT.has(nk)&&nk!==k;}))col=INK;}
+      if(k&&!col){
+        const pal=PXPAL[k];let lvl=1;/* 0 shade,1 base,2 light */
+        if(!FLAT.has(k)){
+          let sh=false,li=false;
+          const diff=(a,b)=>{const n=K(a,b);return n!==k&&!(n&&FLAT.has(n));};
+          for(let d=1;d<=bevel;d++){if(diff(x+d,y+d))sh=true;}
+          if(!sh&&diff(x-1,y-1))li=true;
+          lvl=sh?0:li?2:1;
+          /* 燈光：以 Bayer 抖色往亮一階 */
+          let f=0;for(const L of this.lights){const dd=Math.hypot(x-L.x,y-L.y);f=Math.max(f,L.s*(1-dd/L.r));}
+          if(f>.7)lvl=Math.min(2,lvl+1);else if(f>.25&&(f-.25)/.45*16>BAYER[(y%4)*4+(x%4)])lvl=Math.min(2,lvl+1);
+          if(outline&&lvl!==2){const me=O(x,y);if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const n=O(x+a,y+b);return n!==me&&(n===0?true:false);}))col=hex2(pal[1]).map(v=>Math.round(v*.5));}
+        }
+        if(!col)col=hex2(pal[lvl]||pal[0]);
+      } else if(outline){
+        /* 透明格旁邊有東西 → 畫外框（用鄰居陰影色再壓暗） */
+        for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nk=K(x+a,y+b);if(nk&&!FLAT.has(nk)){col=INK||hex2(PXPAL[nk][1]).map(v=>Math.round(v*.45));break;}}
+      }
+      if(sil&&["spark","gloom"].includes(k)){col=null;}
+      else if(sil&&k==="tear"){col=[14,18,34];}
+      else if(sil&&k){const acc=k==="glass"||k==="clip";const tl=!K(x-1,y)||!K(x,y-1),br=!K(x+1,y)||!K(x,y+1);col=acc?[170,200,255]:tl?[130,160,245]:br?[70,92,170]:[14,18,34];}
+      else if(sil&&col){col=[8,10,20];}
+      if(dim&&col&&!["sky","moon","star","screen"].includes(k)){let f=0;for(const L of this.lights){const dd=Math.hypot(x-L.x,y-L.y);f=Math.max(f,L.s*(1-dd/L.r));}const m=Math.min(1,.28+f*.9);col=col.map(v=>Math.round(v*m));}
+      if(col&&sat!==1&&col!==INK){const g=(col[0]+col[1]+col[2])/3;col=col.map(v=>Math.max(0,Math.min(255,Math.round(g+(v-g)*sat))));}
+      const i=(y*w+x)*4;if(col){img.data[i]=col[0];img.data[i+1]=col[1];img.data[i+2]=col[2];img.data[i+3]=255;}
+    }
+    ctx.putImageData(img,0,0);canvas.className="px";return canvas;
+  }
+}
+/* 角色 32×32 */
+const PXHAIR={an:"hairAn",zhe:"hairZhe",yu:"hairYu",rou:"hairRou"}, PXSHIRT={an:"shirtAn",zhe:"shirtZhe",yu:"shirtYu",rou:"shirtRou"};
+function pxChar(k,mood,ro={}){
+  const p=new PX(32,32),H=PXHAIR[k],S=PXSHIRT[k];
+  /* 後層頭髮 */
+  if(k==="yu"){p.obj();p.rect(6,10,20,18,H);p.ell(16,12,10,8,H);}
+  if(k==="rou"){p.obj();p.ell(16,13,10,9,H);p.rect(6,13,20,9,H);}
+  /* 身體與脖子 */
+  p.obj();p.ell(16,33,12,8,S,undefined,(i,j)=>j<32);
+  if(k==="an"){p.dots([[15,26],[16,26],[15,27],[16,27]],"pillow");}
+  if(k==="zhe"){p.dots([[10,29],[11,29],[20,29],[21,29]],"stripe");}
+  p.obj();p.rect(14,22,4,4,"skin");
+  /* 臉 */
+  const face=p.obj();p.ell(16,15,8,8.5,"skin");p.set(7,15,"skin",face);p.set(7,16,"skin",face);p.set(24,15,"skin",face);p.set(24,16,"skin",face);
+  /* 前層頭髮 */
+  p.obj();
+  if(k==="an"){p.ell(16,11,9,6.5,H,undefined,(i,j)=>j<=12);p.rect(7,11,2,4,H);p.rect(23,11,2,4,H);p.poly([[8,9],[24,9],[24,12],[19,11],[16,13],[13,11],[8,12]],H);}
+  if(k==="zhe"){p.ell(16,11,9,6,H,undefined,(i,j)=>j<=11);[[9,8,10,2],[13,7,14,1],[17,7,18,0],[21,8,22,2],[24,10,26,6]].forEach(([a,b,c,d])=>p.poly([[a-2,b+3],[c,d],[a+3,b+3]],H));p.rect(7,11,2,3,H);p.rect(23,11,2,3,H);p.poly([[9,11],[23,11],[22,13],[19,12],[16,14],[13,12],[10,13]],H);}
+  if(k==="yu"){p.ell(16,11,9,6,H,undefined,(i,j)=>j<=12);p.poly([[8,10],[24,10],[24,14],[20,11],[12,13],[8,15]],H);p.rect(7,12,2,12,H);p.rect(23,12,2,12,H);}
+  if(k==="rou"){p.ell(16,11,9,6,H,undefined,(i,j)=>j<=12);p.rect(8,9,16,4,H);p.rect(7,11,2,9,H);p.rect(23,11,2,9,H);p.dots([[22,8],[23,8],[24,9],[23,9]],"clip");}
+  /* 表情 */
+  const E=(x,y)=>{p.dots([[x,y],[x+1,y],[x,y+1],[x+1,y+1],[x,y+2],[x+1,y+2]],"eye");p.dots([[x,y]],"hi");};
+  if(mood==="happy"){p.dots([[11,17],[12,16],[13,16],[14,17],[18,17],[19,16],[20,16],[21,17]],"eye");}
+  else if(mood==="sad"){p.dots([[12,17],[13,17],[12,18],[13,18],[19,17],[20,17],[19,18],[20,18]],"eye");p.dots([[12,17],[19,17]],"hi");p.dots([[11,15],[12,14],[13,14],[20,14],[19,14],[21,15]],"brow");p.dots([[20,20],[20,21],[21,21]],"tear");}
+  else {E(12,16);E(19,16);}
+  if(mood==="neutral")p.dots([[11,14],[12,14],[13,14],[19,14],[20,14],[21,14]],"brow");
+  if(mood==="happy"){p.dots([[14,20],[15,20],[16,20],[17,20],[18,20],[15,21],[17,21]],"mouth");p.dots([[16,21]],"tongue");}
+  if(mood==="glad")p.dots([[14,20],[15,21],[16,21],[17,21],[18,20]],"mouth");
+  if(mood==="neutral")p.dots([[15,21],[16,21],[17,21]],"mouth");
+  if(mood==="sad")p.dots([[14,22],[15,21],[16,21],[17,21],[18,22]],"mouth");
+  if(mood==="happy"||mood==="glad")p.dots([[10,19],[11,19],[21,19],[22,19]],"blush");
+  if(k==="an")p.dots([[11,15],[12,15],[13,15],[14,15],[14,16],[14,17],[14,18],[11,19],[12,19],[13,19],[10,16],[10,17],[10,18],[15,16],[16,16],[17,16],[18,15],[19,15],[20,15],[21,15],[21,16],[21,17],[21,18],[18,16],[18,17],[18,18],[18,19],[19,19],[20,19]],"glass");
+  return p.render(document.createElement("canvas"),Object.assign({bevel:2},ro));
+}
+/* 場景 200×112 */
+function pxScene(){
+  const p=new PX(200,112);
+  p.obj();p.rect(0,0,200,92,"wall");p.obj();p.rect(0,0,200,6,"wallTop");
+  /* 窗 */
+  p.obj();p.rect(126,10,62,52,"frame");p.obj();p.rect(129,13,56,46,"sky");
+  p.obj();p.ell(170,25,6.5,6.5,"moon");p.ell(173,23,5.5,5.5,"sky");
+  p.dots([[136,20],[148,30],[140,48],[178,50],[158,16],[150,52],[134,36]],"star");
+  p.obj();p.rect(156,13,2,46,"frame");p.rect(129,35,56,2,"frame");
+  p.obj();p.rect(122,61,70,4,"sill");
+  p.obj();p.rect(132,54,8,7,"pot");p.obj();p.poly([[131,54],[134,44],[136,50],[138,42],[141,54]],"plant");
+  /* 海報 */
+  p.obj();p.rect(62,14,30,34,"poster");p.obj();p.poly([[65,45],[74,31],[80,38],[84,33],[90,45]],"mount");p.obj();p.ell(84,22,3.5,3.5,"sun");
+  /* 地板、地毯 */
+  p.obj();p.rect(0,92,200,20,"floor");p.obj();p.ell(96,104,52,7,"rug");
+  /* 床頭櫃與檯燈 */
+  p.obj();p.rect(10,72,28,24,"bed");p.obj();p.rect(12,82,24,1,"pole");
+  p.obj();p.rect(21,66,6,6,"pole");p.rect(23,48,2,18,"pole");p.obj();p.poly([[16,48],[32,48],[28,38],[20,38]],"lamp");
+  /* 床 */
+  p.obj();p.rect(52,70,146,26,"bed");p.obj();p.rect(186,48,12,48,"bed");
+  p.obj();p.rect(160,60,24,12,"pillow");
+  p.obj();p.poly([[54,74],[184,74],[186,90],[52,92]],"blanket");p.obj();p.rect(56,82,128,2,"stripe");
+  /* 你（背影，坐在床上） */
+  p.obj();p.ell(98,86,16,15,"youShirt",undefined,(i,j)=>j<94);
+  p.obj();p.rect(95,66,6,5,"skin");
+  p.obj();p.ell(98,58,10,10,"youHair");p.set(87,59,"skin");p.set(87,60,"skin");
+  p.obj();p.rect(108,74,7,11,"phone");p.obj();p.rect(109,75,5,8,"screen");
+  p.obj();p.ell(106,80,4,3,"skin");
+  p.lights=[{x:24,y:50,r:30,s:1.1},{x:111,y:78,r:30,s:1.2},{x:170,y:25,r:16,s:.9}];
+  return p.render(document.createElement("canvas"),{bevel:1});
+}
+
+/* ───── Q 版像素：大頭小身體（約 2.5 頭身），表情誇張 ───── */
+Object.assign(PXPAL,{pants:["#3a3f63","#272b47","#4f5583"],shoe:["#20243a","#151829","#343a58"],spark:["#ffe066"],gloom:["#8fb8e8"],white:["#ffffff"]});
+FLAT.add("spark");FLAT.add("gloom");FLAT.add("white");
+function pxChibi(k,mood,ro={}){
+  /* 超 Q：24×26，幾乎只有大頭（約 1.5 頭身），臉是頭髮框住的小窗，五官擠在下半部 */
+  const p=new PX(28,29),H=PXHAIR[k],S=PXSHIRT[k],Y=3;p.tx=2;p.ty=2;
+  /* 長髮先畫在身體後面 */
+  if(k==="yu"){p.obj();p.rect(1,8+Y,4,15,H);p.rect(19,8+Y,4,15,H);p.rect(0,17+Y,2,6,H);p.rect(22,17+Y,2,6,H);}
+  /* 小身體 */
+  p.obj();p.rect(7,19+Y,10,3,S);p.rect(6,20+Y,1,2,S);p.rect(17,20+Y,1,2,S);
+  p.obj();p.rect(8,22+Y,3,1,"pants");p.rect(13,22+Y,3,1,"pants");
+  /* 大頭：整顆是頭髮 */
+  p.obj();p.rect(4,0+Y,16,19,H);p.rect(3,1+Y,18,17,H);p.rect(2,3+Y,20,13,H);p.rect(5,19+Y,14,1,H);p.rect(6,-1+Y,12,1,H);
+  if(k==="zhe"){[[2,1],[3,0],[3,-1],[4,0],[6,-1],[7,-2],[7,-3],[8,-1],[11,-2],[12,-3],[12,-2],[13,-1],[11,-1],[16,-1],[17,-2],[17,-3],[18,-1],[20,0],[21,-1],[21,0],[22,1],[22,2]].forEach(([x,y])=>p.set(x,y+Y,H));}
+  if(k==="an"){[[12,-2],[13,-3],[14,-3],[11,-2]].forEach(([x,y])=>p.set(x,y+Y,H));}
+  if(k==="rou"){p.rect(1,13+Y,3,6,H);p.rect(20,13+Y,3,6,H);p.rect(0,17+Y,2,2,H);p.rect(22,17+Y,2,2,H);}
+  if(k==="qing"){p.rect(21,3+Y,3,10,H);p.rect(22,12+Y,3,5,H);p.dots([[21,5+Y],[22,5+Y],[23,5+Y]],"clip");}
+  if(k==="hao"){p.obj();p.rect(3,-1+Y,18,6,"cap");p.rect(4,-2+Y,16,1,"cap");p.rect(0,3+Y,4,2,"cap");}
+  if(k==="mom"){[4,8,12,16,20].forEach(x=>p.ell(x,0+Y,2.8,2.8,H));[[1.5,6],[22.5,6],[1.5,11],[22.5,11]].forEach(([x,y])=>p.ell(x,y+Y,2.4,2.4,H));}
+  if(k==="zhen"){p.ell(3.5,0+Y,3.5,3.5,H);p.ell(20.5,0+Y,3.5,3.5,H);p.dots([[5,2+Y],[6,2+Y],[18,2+Y],[19,2+Y]],"clip");}
+  if(k==="room"){p.obj();p.rect(2,-2+Y,20,2,"hp");p.rect(0,6+Y,3,8,"hp");p.rect(21,6+Y,3,8,"hp");}
+  if(k==="en"){p.obj();p.rect(3,-1+Y,18,7,"beanie");p.ell(12,-3+Y,2.6,2.6,"beanie");}
+  if(k==="yang"){p.ell(13,-1+Y,8,3.5,H);p.rect(17,-3+Y,4,3,H);}
+  /* 臉的小窗 */
+  p.obj();p.rect(5,9+Y,14,8,"skin");p.rect(6,17+Y,12,1,"skin");
+  if(k==="an"){p.rect(5,8+Y,14,1,"skin");}
+  if(k==="zhe"){p.set(8,8+Y,"skin");p.set(9,8+Y,"skin");p.set(14,8+Y,"skin");p.set(15,8+Y,"skin");}
+  if(k==="yu"){p.rect(5,8+Y,6,1,"skin");}
+  if(k==="rou")p.dots([[15,2+Y],[15,3+Y],[15,4+Y],[16,3+Y],[17,3+Y],[18,3+Y],[19,2+Y],[19,3+Y],[19,4+Y]],"clip");
+  if(k==="teacher"){p.dots([[6,11],[7,11],[8,11],[9,11],[6,13],[7,13],[8,13],[9,13],[14,11],[15,11],[16,11],[17,11],[14,13],[15,13],[16,13],[17,13]].map(([x,y])=>[x,y+Y]),"glass");}
+  const D=(list,key)=>p.dots(list.map(([x,y])=>[x,y+Y]),key);
+  if(mood==="happy"){
+    D([[7,13],[8,12],[9,13],[14,13],[15,12],[16,13]],"eye");
+    D([[10,14],[11,14],[12,14],[13,14],[10,15],[13,15],[11,16],[12,16]],"mouth");D([[11,15],[12,15]],"tongue");
+    D([[6,15],[7,15],[16,15],[17,15]],"blush");
+  } else if(mood==="sad"){
+    D([[7,11],[8,12],[7,13],[16,11],[15,12],[16,13]],"eye");
+    D([[10,16],[11,15],[12,16],[13,15]],"mouth");
+    D([[6,14],[6,15],[5,16],[17,14],[17,15],[18,16]],"tear");
+  } else if(mood==="glad"){
+    D([[8,12],[8,13],[15,12],[15,13]],"eye");D([[8,12],[15,12]],"hi");
+    D([[10,15],[11,16],[12,16],[13,15]],"mouth");D([[6,15],[7,15],[16,15],[17,15]],"blush");
+  } else {
+    D([[8,12],[8,13],[15,12],[15,13]],"eye");D([[11,15],[12,15]],"mouth");
+  }
+  if(k==="an")D([[6, 11], [6, 14], [7, 11], [7, 14], [8, 11], [8, 14], [9, 11], [9, 14], [6, 12], [6, 13], [9, 12], [9, 13], [13, 11], [13, 14], [14, 11], [14, 14], [15, 11], [15, 14], [16, 11], [16, 14], [13, 12], [13, 13], [16, 12], [16, 13], [11, 12], [12, 12]],"glass");
+  /* 情緒小符號：星星、烏雲線 */
+  const c=p.render(document.createElement("canvas"),Object.assign({bevel:1,ink:"#140d1f",inner:true,sat:1.3},ro));
+  if(!ro.sil){const x=c.getContext("2d");
+    if(mood==="happy"){x.fillStyle="#ffe066";[[0,2],[1,1],[1,2],[1,3],[2,2],[22,6],[23,5],[23,6],[23,7]].forEach(([a,b])=>x.fillRect(a+2,b+2,1,1));}
+    if(mood==="sad"){x.fillStyle="#8fb8e8";[[1,0],[1,1],[3,0],[3,1],[3,2],[22,0],[22,1]].forEach(([a,b])=>x.fillRect(a+2,b,1,1));}
+  }
+  return c;
+}
+function pxSceneChibi(ro={}){
+  const p=new PX(200,112);
+  p.obj();p.rect(0,0,200,92,"wall");p.obj();p.rect(0,0,200,6,"wallTop");
+  p.obj();p.rect(126,10,62,52,"frame");p.obj();p.rect(129,13,56,46,"sky");
+  p.obj();p.ell(170,25,6.5,6.5,"moon");p.ell(173,23,5.5,5.5,"sky");
+  p.dots([[136,20],[148,30],[140,48],[178,50],[158,16],[150,52],[134,36]],"star");
+  p.obj();p.rect(156,13,2,46,"frame");p.rect(129,35,56,2,"frame");
+  p.obj();p.rect(122,61,70,4,"sill");
+  p.obj();p.rect(132,54,8,7,"pot");p.obj();p.poly([[131,54],[134,44],[136,50],[138,42],[141,54]],"plant");
+  p.obj();p.rect(62,14,30,34,"poster");p.obj();p.poly([[65,45],[74,31],[80,38],[84,33],[90,45]],"mount");p.obj();p.ell(84,22,3.5,3.5,"sun");
+  p.obj();p.rect(0,92,200,20,"floor");p.obj();p.ell(96,104,52,7,"rug");
+  p.obj();p.rect(10,72,28,24,"bed");p.obj();p.rect(12,82,24,1,"pole");
+  p.obj();p.rect(21,66,6,6,"pole");p.rect(23,48,2,18,"pole");p.obj();p.poly([[16,48],[32,48],[28,38],[20,38]],"lamp");
+  p.obj();p.rect(52,70,146,26,"bed");p.obj();p.rect(186,48,12,48,"bed");
+  p.obj();p.rect(160,60,24,12,"pillow");
+  p.obj();p.poly([[54,74],[184,74],[186,90],[52,92]],"blanket");p.obj();p.rect(56,82,128,2,"stripe");
+  /* Q 版的你：大頭背影，抱著手機 */
+  p.obj();p.ell(100,86,8,6,"youShirt",undefined,(i,j)=>j<92);
+  p.obj();p.ell(100,62,20,18,"youHair");
+  p.obj();p.rect(79,63,2,3,"skin");p.obj();p.rect(119,63,2,3,"skin");
+  p.dots([[92,52],[93,51],[94,51]],"star");
+  p.obj();p.rect(110,76,7,10,"phone");p.obj();p.rect(111,77,5,7,"screen");
+  p.obj();p.ell(109,82,3,2.5,"skin");
+  p.obj();p.rect(93,92,5,3,"pants");p.rect(103,92,5,3,"pants");
+  p.lights=[{x:24,y:50,r:30,s:1.1},{x:113,y:80,r:30,s:1.2},{x:170,y:25,r:16,s:.9}];
+  if(ro.dim)p.lights=[{x:113,y:80,r:44,s:1.3},{x:170,y:25,r:18,s:.8}];
+  return p.render(document.createElement("canvas"),Object.assign({bevel:1,ink:"#140d1f",inner:true,sat:1.3},ro));
+}
+
+/* ───── 練習頁用：像素頭像（剪影／露臉）、自在的愛心、九張像素場景 ───── */
+Object.assign(PXPAL,{
+ hairKai:["#5a6275","#424858","#7a8296"],shirtKai:["#8a94a3","#6b7480","#aab3c0"],heart:["#9a6fd6","#7650b0","#c09af0"],
+ hwall:["#e2eaec","#c8d4d8","#f4f8f9"],hfloor:["#b5c6cc","#98aab1","#cddadf"],door:["#f4f7f8","#cfd9dc","#ffffff"],green:["#3fa58c","#2c8069","#62c7aa"],bench:["#7d8f96","#5f7077","#9aaab0"],glass2:["#9fd0e6","#7fb3cc","#c4e6f5"],
+ cream:["#f3ead7","#ddd0b4","#fffaf0"],wood:["#c9b48f","#a8926c","#e0cca6"],bluesky:["#9fd6f2","#7cbde0","#c7ecff"],
+ purple:["#3a2a66","#2b1f4f","#4d3a85"],story:["#6a4aa8","#523888","#8a68c8"],note:["#f0d27a","#d2b05a","#fff0a8"],bar:["#ffffff","#dddddd","#ffffff"],
+ chat:["#e9eef6","#d2dae6","#ffffff"],bub:["#ffffff","#d7dde6","#ffffff"],bubMe:["#4d6fe0","#3a56b8","#7090ff"],pot:["#4a505e","#33384a","#646b7c"],soup:["#e2553b","#b8402a","#ff7a5a"],steam:["#c3ccd8"],
+ board:["#2f5d4e","#234639","#3f7563"],chalk:["#e8efe6"],desk:["#a27c52","#80603d","#c0976a"],emo:["#ffd34a","#e0b02a","#ffe88a"],
+ dark1:["#20242e","#171a22","#2c313d"],crop:["#f0a531"],flash:["#ffffff"],redline:["#d14848"],
+ mid:["#0f1524","#0a0e1a","#1a2238"],clockF:["#1b2438","#141b2b","#2a3550"],hand:["#e4e9f0"],red:["#c23b3b","#9a2c2c","#e05656"],
+ sunset1:["#f6b980","#e89f66","#ffd0a0"],sunset2:["#e98b8b","#c96f6f","#ffa8a8"],sunC:["#ffe1a8","#f5c87a","#fff1d0"],ground:["#6a4e6b","#523b53","#86658a"]
+});
+FLAT.add("steam");FLAT.add("chalk");FLAT.add("crop");FLAT.add("flash");FLAT.add("redline");FLAT.add("hand");
+PXHAIR.kai="hairKai";PXSHIRT.kai="shirtKai";
+/* 高二、高三新角色的造型 */
+Object.assign(PXPAL,{
+ hairQing:["#b07a4a","#8a5a34","#d49a66"],shirtQing:["#f2c94c","#cfa52c","#ffe27a"],
+ hairHao:["#d9a441","#b07f26","#f2c56a"],shirtHao:["#3a3f52","#272b3a","#535a72"],cap:["#d64545","#a83232","#f06a6a"],
+ hairMom:["#5a3a2e","#3e271e","#7a5242"],shirtMom:["#9b7ad6","#7a5ab5","#bca0f0"],
+ hairZhen:["#1f1b2b","#141019","#373048"],shirtZhen:["#4cc3d4","#2f9cad","#7fe0ee"],
+ hairMember:["#6b5a4a","#4f4236","#8a7664"],shirtMember:["#7bb36a","#5a8f4c","#a0d090"],
+ hairTeacher:["#8a8f99","#6a6f78","#aab0ba"],shirtTeacher:["#5a6f8f","#43546e","#7a90b0"]
+});
+Object.assign(PXHAIR,{qing:"hairQing",hao:"hairHao",mom:"hairMom",zhen:"hairZhen",member:"hairMember",teacher:"hairTeacher"});
+Object.assign(PXSHIRT,{qing:"shirtQing",hao:"shirtHao",mom:"shirtMom",zhen:"shirtZhen",member:"shirtMember",teacher:"shirtTeacher"});
+
+
+const PXCACHE={};
+function pxURL(key,make){if(!PXCACHE[key]){const c=make();PXCACHE[key]=c.toDataURL();}return PXCACHE[key];}
+function pxHeart(){const p=new PX(28,29);p.obj();p.ell(10,11,5,5,"heart");p.ell(18,11,5,5,"heart");p.poly([[5,12],[23,12],[14,24]],"heart");return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f"});}
+function avatar(k,mood="neutral",size=32,sil=false){
+  const key=k==="self"?"self":`${k}|${sil?"sil":mood}`;
+  const src=pxURL(key,()=>k==="self"?pxHeart():pxChibi(k,sil?"neutral":mood,sil?{sil:true}:{}));
+  return `<img class="pxav${sil?" sil":""}" src="${src}" width="${size}" height="${Math.round(size*29/28)}" alt="">`;
+}
+
+/* 場景：180×60，畫好後轉成圖片 */
+function grad(p,x,y,w,h,k1,k2){const o=p.obj();for(let j=0;j<h;j++)for(let i=0;i<w;i++){const f=j/h;p.set(x+i,y+j,f*16>BAYER[((y+j)%4)*4+((x+i)%4)]?k2:k1,o);}}
+function mini(p,x,y,hair,shirt,long){ /* 小小的人：大頭 */ 
+  if(long){p.obj();p.rect(x-6,y-2,12,13,hair);}
+  p.obj();p.rect(x-4,y+8,8,6,shirt);p.obj();p.ell(x,y,6.5,6.5,hair);}
+const PXSCENES={
+ room(){const p=new PX(180,60);p.obj();p.rect(0,0,180,48,"wall");p.obj();p.rect(0,48,180,12,"floor");
+   p.obj();p.rect(122,6,48,32,"frame");p.obj();p.rect(124,8,44,28,"sky");p.obj();p.ell(158,16,5,5,"moon");p.ell(160,14.5,4.3,4.3,"sky");p.dots([[130,12],[140,26],[148,10],[134,30]],"star");p.obj();p.rect(145,8,2,28,"frame");
+   p.obj();p.rect(8,34,20,16,"bed");p.obj();p.rect(16,28,4,6,"pole");p.obj();p.poly([[11,28],[25,28],[22,20],[14,20]],"lamp");
+   p.obj();p.rect(44,36,132,14,"bed");p.obj();p.rect(46,38,120,8,"blanket");p.obj();p.rect(150,30,20,8,"pillow");
+   p.obj();p.ell(90,42,7,5,"youShirt");p.obj();p.ell(90,30,11,10,"youHair");p.obj();p.rect(98,38,5,7,"phone");p.obj();p.rect(99,39,3,5,"screen");
+   p.lights=[{x:18,y:24,r:22,s:1},{x:100,y:41,r:24,s:1.2}];return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.25,dim:true});},
+ hospital(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"hwall");p.obj();p.poly([[0,60],[60,36],[120,36],[180,60]],"hfloor");
+   p.obj();p.rect(60,14,60,22,"hwall");p.obj();p.rect(82,18,16,12,"glass2");
+   p.obj();p.rect(14,10,22,40,"door");p.obj();p.rect(144,10,22,40,"door");p.obj();p.rect(128,4,14,8,"green");p.obj();p.rect(134,5,2,6,"bub");p.rect(132,7,6,2,"bub");
+   p.obj();p.rect(40,46,44,4,"bench");p.rect(44,50,3,6,"bench");p.rect(77,50,3,6,"bench");
+   mini(p,60,35,"hairYu","shirtYu",true);p.obj();p.rect(64,42,4,5,"phone");p.obj();p.rect(65,43,2,3,"screen");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});},
+ hallway(){const p=new PX(180,60);p.obj();p.rect(0,0,180,46,"cream");p.obj();p.rect(0,46,180,14,"wood");
+   [8,52,96,140].forEach(x=>{p.obj();p.rect(x,6,34,22,"wood");p.obj();p.rect(x+2,8,30,18,"bluesky");p.obj();p.rect(x+16,8,2,18,"wood");});
+   mini(p,78,34,"hairRou","shirtRou",false);mini(p,102,34,"youHair","youShirt",false);
+   p.obj();p.rect(84,16,16,8,"bub");p.dots([[88,20],[92,20],[96,20]],"eye");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.25});},
+ story(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"purple");
+   [[20,12,6,"note"],[40,44,4,"soup"],[150,14,5,"glass2"],[162,44,7,"emo"]].forEach(([x,y,r,k])=>{p.obj();p.ell(x,y,r,r,k);});
+   p.obj();p.rect(68,2,44,56,"phone");p.obj();p.rect(70,5,40,50,"story");p.dots([...Array(11).keys()].map(i=>[72+i,7]).concat([...Array(11).keys()].map(i=>[85+i,7]),[...Array(11).keys()].map(i=>[98+i,7])),"chalk");
+   mini(p,80,28,"hairAn","shirtAn");mini(p,90,26,"hairZhe","shirtZhe");mini(p,100,28,"hairYu","shirtYu",true);
+   p.obj();p.rect(124,22,2,14,"note");p.rect(124,22,8,2,"note");p.rect(130,22,2,12,"note");p.ell(122,36,3,2,"note");p.ell(128,34,3,2,"note");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.25});},
+ group(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"chat");
+   [[8,6,46],[16,18,36],[8,30,54],[8,42,40]].forEach(([x,y,w])=>{p.obj();p.rect(x,y,w,8,"bub");});
+   p.obj();p.rect(76,46,40,9,"bubMe");
+   p.obj();p.ell(150,38,22,7,"pot");p.obj();p.poly([[128,38],[172,38],[164,52],[136,52]],"pot");p.obj();p.ell(150,37,19,4,"soup");
+   p.dots([[142,28],[141,26],[142,24],[141,22],[150,27],[149,25],[150,23],[149,21],[158,28],[157,26],[158,24],[157,22]],"steam");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});},
+ classroom(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"cream");p.obj();p.rect(0,50,180,10,"wood");
+   p.obj();p.rect(20,4,100,32,"desk");p.obj();p.rect(22,6,96,28,"board");
+   p.dots([[30,14],[31,13],[32,14],[33,15],[34,14],[38,13],[38,14],[38,15],[40,13],[41,14],[42,15],[48,14],[49,13],[50,14],[51,15],[52,14],[56,13],[57,14],[58,15],[60,13],[60,15],[66,14],[68,14],[70,14]],"chalk");
+   [12,52,92,132].forEach(x=>{p.obj();p.rect(x,42,30,6,"desk");});
+   [[140,8],[156,16],[146,26],[164,30]].forEach(([x,y])=>{p.obj();p.ell(x,y,5,5,"emo");p.dots([[x-2,y-1],[x+2,y-1]],"eye");p.dots([[x-2,y+2],[x-1,y+3],[x,y+3],[x+1,y+3],[x+2,y+2]],"mouth");});
+   mini(p,72,40,"hairZhe","shirtZhe");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.25});},
+ screenshot(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"dark1");
+   p.obj();p.rect(66,2,48,56,"phone");p.obj();p.rect(68,5,44,50,"chat");
+   p.obj();p.rect(71,10,26,6,"bub");p.obj();p.rect(83,20,26,6,"bubMe");p.obj();p.rect(71,30,20,6,"bub");p.obj();p.rect(83,40,26,6,"bubMe");
+   p.dots([[64,0],[65,0],[66,0],[67,0],[64,1],[64,2],[64,3],[116,0],[115,0],[114,0],[113,0],[116,1],[116,2],[116,3],[64,59],[65,59],[66,59],[67,59],[64,58],[64,57],[64,56],[116,59],[115,59],[114,59],[113,59],[116,58],[116,57],[116,56]],"crop");
+   p.dots([[30,20],[30,22],[30,24],[30,26],[30,28],[26,24],[28,24],[32,24],[34,24],[27,21],[33,27],[27,27],[33,21]],"flash");
+   [[132,18,26],[132,28,18],[132,38,22]].forEach(([x,y,w])=>p.dots([...Array(w).keys()].map(i=>[x+i,y]),"redline"));
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#05070c",inner:true,sat:1.2});},
+ midnight(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"mid");
+   p.obj();p.ell(34,28,18,18,"clockF");p.dots([[34,28],[34,27],[34,26],[34,25],[34,24],[34,23],[34,22],[34,21],[34,20],[33,27],[33,26],[32,25],[32,24],[31,23]],"hand");
+   p.obj();p.rect(80,4,32,52,"phone");p.obj();p.rect(82,7,28,46,"clockF");
+   p.obj();p.rect(85,12,22,6,"red");p.obj();p.rect(85,22,18,6,"red");p.obj();p.rect(85,32,21,6,"red");
+   p.dots([[144,22],[145,21],[146,21],[147,21],[148,22],[148,23],[147,24],[146,25],[146,26],[146,29]],"hand");
+   p.lights=[{x:96,y:30,r:30,s:.8}];
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#05070c",inner:true,sat:1.2});},
+ evening(){const p=new PX(180,60);grad(p,0,0,180,48,"sunset1","sunset2");p.obj();p.ell(90,48,14,14,"sunC");p.obj();p.rect(0,48,180,12,"ground");
+   p.obj();p.rect(40,14,44,11,"bub");p.dots([[46,19],[47,19],[48,19],[51,19],[52,19],[55,19],[56,19],[57,19],[60,19],[63,19],[64,19]],"eye");
+   p.obj();p.rect(104,28,30,10,"bub");p.dots([[112,33],[119,33],[126,33]],"eye");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#3a2238",inner:true,sat:1.15});}
+};
+Object.assign(PXPAL,{
+ hairRoom:["#2a2d3a","#1b1d27","#404556"],shirtRoom:["#e0603a","#b84a2a","#f5845c"],hp:["#4a4f60","#33374a","#6a7088"],
+ hairEn:["#3b2a22","#281c16","#56402f"],shirtEn:["#7a8b5a","#5e6d44","#9aac76"],beanie:["#3f7fc9","#2e62a0","#62a0e8"],
+ hairYang:["#2b2a33","#1a1920","#45434f"],shirtYang:["#f4f4f6","#cfd2d8","#ffffff"],
+ bunk:["#8a9bb0","#6a7a8f","#a8b8cc"],mattress:["#d9e2ec","#b8c4d2","#f0f5fa"],pc:["#1d2330","#12161f","#2c3446"],pcs:["#62e0a0","#40b878","#9af5c8"],
+ seat:["#9a6b4a","#7a5238","#b88a66"],proj:["#f6f8fa","#d6dbe2","#ffffff"],counter:["#e8d2b0","#c8b08c","#fff0d6"],cup:["#f4c48a","#d49e62","#ffe0b0"],tea:["#8a5a3a"],menu:["#3a2a22","#281c16","#54402f"]
+});
+FLAT.add("tea");
+Object.assign(PXHAIR,{room:"hairRoom",en:"hairEn",yang:"hairYang"});Object.assign(PXSHIRT,{room:"shirtRoom",en:"shirtEn",yang:"shirtYang"});
+Object.assign(PXSCENES,{
+ dorm(){const p=new PX(180,60);p.obj();p.rect(0,0,180,48,"wall");p.obj();p.rect(0,48,180,12,"floor");
+   p.obj();p.rect(8,6,52,4,"bunk");p.rect(8,28,52,4,"bunk");p.rect(8,6,3,42,"bunk");p.rect(57,6,3,42,"bunk");p.obj();p.rect(11,2,46,4,"mattress");p.obj();p.rect(11,24,46,4,"mattress");
+   p.obj();p.rect(110,30,62,5,"desk");p.obj();p.rect(140,12,26,18,"pc");p.obj();p.rect(142,14,22,13,"pcs");
+   mini(p,150,30,"hairRoom","shirtRoom");p.obj();p.rect(142,24,2,5,"hp");p.rect(156,24,2,5,"hp");
+   p.obj();p.rect(80,8,22,16,"frame");p.obj();p.rect(82,10,18,12,"sky");p.dots([[88,14],[95,18]],"star");
+   mini(p,34,18,"youHair","youShirt");
+   p.lights=[{x:153,y:20,r:28,s:1.2}];
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2,dim:true});},
+ lecture(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"cream");
+   p.obj();p.rect(50,4,80,24,"proj");p.dots([[58,10],[59,10],[60,10],[61,10],[62,10],[63,10],[58,14],[59,14],[60,14],[61,14],[58,18],[59,18],[60,18],[61,18],[62,18]],"marker");
+   [[30,34],[22,42],[14,50]].forEach(([x,y],i)=>{p.obj();p.rect(x-10,y,180,5,"seat");});
+   [[40,30,"hairYang","shirtYang"],[70,30,"hairYu","shirtYu"],[100,38,"hairEn","shirtEn"],[130,38,"youHair","youShirt"],[60,46,"hairKai","shirtKai"]].forEach(([x,y,h,s])=>mini(p,x,y,h,s));
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});},
+ shop(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"wall");
+   p.obj();p.rect(10,4,90,18,"menu");p.dots([[16,9],[17,9],[18,9],[19,9],[24,9],[25,9],[26,9],[16,15],[17,15],[18,15],[24,15],[25,15],[26,15],[27,15],[40,9],[41,9],[42,9],[40,15],[41,15],[42,15],[43,15]],"chalk");
+   p.obj();p.rect(0,40,180,20,"counter");
+   [120,130,140,150].forEach(x=>{p.obj();p.rect(x,30,7,10,"cup");p.dots([[x+2,32],[x+3,34],[x+4,36]],"tea");});
+   mini(p,60,30,"youHair","youShirt");mini(p,92,30,"hairTeacher","shirtTeacher");
+   p.obj();p.rect(150,6,22,14,"frame");p.obj();p.rect(152,8,18,10,"sky");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2,dim:true});}
+});
+
+Object.assign(PXPAL,{sofa:["#c0705a","#9a5644","#dc8e78"],tv:["#2a2f3c","#1c202a","#3c4352"],tvs:["#7fb3d9","#5e93ba","#a8d4f2"],rugB:["#d9c39a","#b8a278","#efdcb6"],
+ grass:["#4fa65a","#3b8545","#6fc87a"],dirt:["#c98b55","#a86e3e","#e0a874"],stand:["#5f6f8a","#475570","#7a8aa8"],skyD:["#7fc6ef","#5eaad6","#a6dcfa"],
+ wb:["#f4f6f8","#d3d9df","#ffffff"],marker:["#3b54c4"],post:["#f2c94c","#cfa52c","#ffe27a"],
+ rail:["#6b6f78","#50545c","#8a8e98"],plat:["#b9bec7","#9aa0aa","#d4d8de"],train:["#e8eef4","#c4ccd6","#ffffff"],stripeB:["#3b7fd0","#2c62a6","#5a9cf0"]});
+FLAT.add("marker");
+Object.assign(PXSCENES,{
+ groupchat(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"chat");
+   [[8,6,46,"bub"],[16,18,36,"bub"],[8,30,54,"bub"],[8,42,40,"bub"],[110,10,50,"bubMe"],[122,24,38,"bub"],[100,38,60,"bub"]].forEach(([x,y,w,k])=>{p.obj();p.rect(x,y,w,8,k);});
+   [[58,8],[60,20],[66,32],[52,44]].forEach(([x,y])=>{p.obj();p.ell(x,y+2,3,3,"emo");});
+   p.dots([[164,50],[166,50],[168,50],[170,50]],"eye");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});},
+ livingroom(){const p=new PX(180,60);p.obj();p.rect(0,0,180,46,"cream");p.obj();p.rect(0,46,180,14,"wood");
+   p.obj();p.rect(20,10,40,24,"tv");p.obj();p.rect(22,12,36,20,"tvs");p.obj();p.rect(36,34,8,4,"tv");
+   p.obj();p.ell(110,54,46,5,"rugB");p.obj();p.rect(84,30,64,16,"sofa");p.obj();p.rect(80,24,8,22,"sofa");p.obj();p.rect(146,24,8,22,"sofa");
+   mini(p,104,24,"hairMom","shirtMom");mini(p,130,26,"youHair","youShirt");
+   p.obj();p.rect(160,8,14,18,"poster");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});},
+ studyroom(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"wall");p.obj();p.rect(0,46,180,14,"floor");
+   [10,70,130].forEach(x=>{p.obj();p.rect(x,34,44,6,"desk");p.obj();p.rect(x+4,40,3,10,"desk");p.rect(x+37,40,3,10,"desk");p.obj();p.rect(x+30,22,3,12,"pole");p.obj();p.poly([[x+26,22],[x+38,22],[x+35,16],[x+29,16]],"lamp");p.obj();p.rect(x+6,30,14,4,"poster");});
+   mini(p,24,24,"hairZhe","shirtZhe");mini(p,90,24,"hairZhen","shirtZhen");mini(p,148,24,"youHair","youShirt");
+   p.lights=[{x:42,y:20,r:20,s:1},{x:102,y:20,r:20,s:1},{x:162,y:20,r:20,s:1}];
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2,dim:true});},
+ stadium(){const p=new PX(180,60);grad(p,0,0,180,22,"skyD","bluesky");p.obj();p.rect(0,14,180,14,"stand");
+   for(let x=2;x<180;x+=6){p.dots([[x,17],[x+2,21],[x+4,25]],["emo","soup","bub"][x%3]);}
+   p.obj();p.rect(0,28,180,32,"grass");p.obj();p.poly([[90,32],[120,44],[90,56],[60,44]],"dirt");p.obj();p.poly([[90,36],[112,44],[90,52],[68,44]],"grass");
+   p.obj();p.rect(150,30,20,6,"bub");p.dots([[153,33],[156,33],[159,33],[162,33],[165,33]],"eye");
+   mini(p,24,44,"hairAn","shirtAn");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.25});},
+ club(){const p=new PX(180,60);p.obj();p.rect(0,0,180,60,"cream");p.obj();p.rect(0,48,180,12,"wood");
+   p.obj();p.rect(30,6,90,34,"tv");p.obj();p.rect(32,8,86,30,"wb");
+   p.dots([[38,14],[39,14],[40,14],[41,14],[42,14],[38,20],[39,20],[40,20],[41,20],[42,20],[43,20],[44,20],[38,26],[39,26],[40,26]],"marker");
+   [[60,12],[76,16],[92,12],[64,26],[84,26],[100,24]].forEach(([x,y])=>{p.obj();p.rect(x,y,10,8,"post");});
+   p.obj();p.rect(130,34,44,6,"desk");mini(p,146,30,"hairYu","shirtYu",true);mini(p,14,40,"youHair","youShirt");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});},
+ station(){const p=new PX(180,60);grad(p,0,0,180,30,"sunset1","sunset2");p.obj();p.rect(0,30,180,4,"rail");
+   p.obj();p.rect(20,10,150,22,"train");p.obj();p.rect(20,22,150,3,"stripeB");[30,56,82,108,134].forEach(x=>{p.obj();p.rect(x,13,18,7,"glass2");});
+   p.obj();p.rect(0,34,180,26,"plat");p.obj();p.rect(0,34,180,2,"emo");
+   mini(p,70,44,"hairAn","shirtAn");mini(p,100,44,"youHair","youShirt");
+   return p.render(document.createElement("canvas"),{bevel:1,ink:"#140d1f",inner:true,sat:1.2});}
+});
+
+const SCENES=new Proxy({},{get:(_,n)=>`<img class="pxscene" src="${pxURL("scene|"+String(n),PXSCENES[n])}" alt="">`});
+const moodOf=d=>d>=2?"happy":d===1?"glad":d===0?"neutral":d===-1?"sad":"sad";
+const MOODWORD={happy:"鬆了一口氣，覺得被在乎",glad:"心裡有比較好一點",neutral:"說不上好或不好",sad:"有點受傷"};
+
+const has=f=>S.f.has(f);
+const TITLE="大一的第一學期";
+const INTRO=`<p>上大學了。住宿舍、分組報告、系學會、打工，還有慢慢變少的高中朋友。沒有人會再替你排好時間，也沒有人會替你決定要怎麼回訊息。</p>
+    <p>這學期有八個時刻，每個時刻來回三次。三個選項都說得通，但每個都有代價。關係值要等一件事結束才會更新；有些選擇的後果，會在幾週後才冒出來。</p>
+    <p>每件事結束後，你會切到對方的手機，看看他當時在想什麼。學期最後一晚，你有一次機會修補這學期最傷的一段關係。這裡沒有正確答案，只有你自己的取捨。</p>`;
+const PEOPLE={an:"小安",room:"柏翰",en:"承恩",yang:"立揚",self:"自在"};
+const CAST=[
+ ["小安","高中最好的朋友，現在在另一個城市讀大學"],
+ ["柏翰","宿舍室友，人不壞，但作息跟你完全相反"],
+ ["承恩","分組報告的組員，很好聊，但常常消失"],
+ ["立揚","系學會會長，很會說話，很會找人做事"],
+ ["自在","不是一個人，是你自己的狀態：你有沒有勉強自己、心裡是不是悶著"]
+];
+const EXTRA_NAMES={"佩瑜":"member","組員 A":"member","店長":"teacher","同事":"kai","學姊":"member","阿凱":"kai"};
+
+const EVENTS=[
+/* 1 */
+{ label:"9 月・開學第一週", time:"02:40", scene:"dorm", pk:"room", app:"宿舍・412 室", title:"凌晨兩點的麥克風",
+  setup:[["sys","開學第一週。你明天早上八點有課。"],["sys","柏翰戴著耳機打遊戲，但麥克風是開的：「左邊左邊！你在幹嘛啦！」"],["sys","現在是凌晨兩點四十分。"]],
+  rounds:[
+    {options:[
+      {t:"拍拍他的肩：「欸，可以小聲一點嗎？我明天八點有課」",eff:{room:-1,self:1},reply:[["柏翰","喔喔，抱歉"],["sys","他小聲了十分鐘，然後又越來越大聲。"]]},
+      {t:"戴上耳塞，蓋住頭睡",eff:{self:-1},set:"endure",reply:[["sys","耳塞擋掉了一半。你三點半才睡著。"]]},
+      {t:"傳訊息到室友群組：「晚上可以安靜一點嗎 🙏」",eff:{room:-1},reply:[["sys","柏翰已讀。另一個室友回了一個讚。"],["sys","柏翰覺得你有事不當面說，要傳到群組。"]]}
+    ]},
+    {prompt:"隔天中午，柏翰傳來：「欸昨天吵到你喔？我比賽打到很晚，習慣了 😅」",
+     options:[
+      {t:"「有一點。我知道你們那團習慣打到很晚，我是有三天早八。平日一點後戴耳機、不開麥，可以嗎？」",eff:{room:1,self:1},reply:[["柏翰","一點喔……我們那團都打到兩三點欸"],["柏翰","好啦，平日我試試看，週末不算喔"],["sys","你先說了他的狀況，他比較聽得進去。但週末你還是得自己想辦法。"]]},
+      {t:"「還好啦，沒事」",eff:{room:1,self:-2},set:"endure",reply:[["柏翰","讚啦"]]},
+      {t:"「其實很吵。你可以去交誼廳打嗎？」",eff:{room:-1,self:1},reply:[["柏翰","交誼廳不能插電腦啦"],["sys","他說的是真的。你們都沒有想到別的辦法。"]]}
+    ]},
+    {prompt:"週五晚上，柏翰說：「這週末我高中朋友要來，可以睡我們寢室地板嗎？就兩晚。」",
+     options:[
+      {t:"「好啊」",eff:{room:1,self:-1},reply:[["sys","週末寢室變成四個人。你只好去圖書館待到閉館。"]]},
+      {t:"「可以，但我週六要讀書，晚上十二點前可以安靜嗎？」",eff:{room:1},reply:[["柏翰","沒問題！"],["sys","他們十二點半才安靜。但比你想的好很多。"]]},
+      {t:"「宿舍規定不能留宿外人吧？我不太想」",eff:{room:-2,self:1},reply:[["柏翰","……好吧，那我叫他住外面"],["sys","他聽起來很失望。整個週末，他都待在外面。"]]}
+    ]}
+  ],
+  pov:{who:"柏翰",text:"柏翰高中時是電競社的，每天跟同一團朋友打到半夜，那是他最放鬆的時候。上大學後他一個人都不認識，晚上打遊戲時聽到老朋友的聲音，才覺得自己沒有被丟下。他不是故意吵你，是真的沒注意到聲音有多大。"},
+  rule:"處理摩擦的順序：先冷靜，聽對方說完，用自己的話說回去（「你是說……」），再講你的需要，最後一起找辦法。跳過「聽」直接丟解法，對方通常會先防衛。室友問題越早、越具體（幾點、多大聲）越好處理；「還好啦」會讓對方以為真的沒事。"
+},
+/* 2 */
+{ label:"10 月・分組報告", time:"22:10", scene:"groupchat", pk:"en", app:"群組｜教育心理學第三組（4）", title:"他又已讀了",
+  setup:[["佩瑜","大家的部分週三前交喔"],["組員 A","我的好了"],["我","我的也好了"],["sys","週四晚上。承恩負責的「文獻整理」還是空的。"],["佩瑜","@承恩 你的部分呢？"],["sys","已讀 4"],["sys","一個小時過去，承恩沒有回。"]],
+  rounds:[
+    {options:[
+      {t:"私訊承恩：「你還好嗎？文獻那段需要幫忙嗎？」",eff:{en:1},reply:[["承恩","抱歉抱歉"],["承恩","我這週打工排太滿，明天晚上一定給"]]},
+      {t:"在群組說：「承恩沒回的話，我先把文獻做掉」",eff:{en:-1,self:-2},set:"did_his",reply:[["佩瑜","辛苦了 🙏"],["sys","你做到凌晨三點。"]]},
+      {t:"在群組說：「承恩，明天中午前沒交的話，我們會跟老師說分工狀況」",eff:{en:-2,self:1},reply:[["sys","群組安靜了很久。"],["承恩","知道了"]]}
+    ]},
+    {prompt:"週五晚上，承恩傳來他的部分。內容只有半頁，而且有兩段是直接複製網路上的文章。",
+     options:[
+      {t:"私訊他：「有兩段跟網路上一樣，會被抓抄襲，你要不要改一下？」",eff:{en:1,self:-1},reply:[["承恩","蛤真的喔，我改"],["sys","他改了，但改完的版本只比原本好一點。"]]},
+      {t:"自己默默改寫",eff:{en:1,self:-2},set:"did_his",reply:[["sys","你又改到凌晨。承恩在群組說：「謝啦大家！」"]]},
+      {t:"在群組貼出比對截圖",eff:{en:-2,self:1},reply:[["佩瑜","哇……"],["sys","承恩退出了群組十分鐘，又被拉回來。"]]}
+    ]},
+    {prompt:"期末老師發組內互評表：「請誠實填寫每位組員的貢獻比例，只有老師看得到。」",
+     options:[
+      {t:"照實填：承恩 10%",eff:{self:1},set:"honest_eval",reply:[["sys","你填得很快，但送出前猶豫了一下。"]]},
+      {t:"填平均：每人 25%",eff:{en:1,self:-1},reply:[["sys","你想，反正都過了。但佩瑜跟你說，她照實填了。"]]},
+      {t:"先私訊承恩：「我會照實填，想先跟你說」",eff:{en:-1,self:1},set:"honest_eval",reply:[["承恩","……好，我知道我這次很爛"],["承恩","下學期我想好好做"]]}
+    ]}
+  ],
+  pov:{who:"承恩",text:"承恩家裡經濟比較緊，他一週打工四天，常常下班回宿舍就直接睡著。他不是不在乎報告，是不敢說自己顧不來，怕被當成找藉口。看到群組的 @，他每次都想等做完再回，結果越拖越不敢回。"},
+  rule:"組員消失時，先私下問清楚狀況，再決定要不要公開。幫他做掉，會讓你累垮，也讓他學不到；公開處理，要先給他一次機會。誠實評分不是報復，是對其他組員公平。"
+},
+/* 3 */
+{ label:"10 月・系學會", time:"19:30", scene:"lecture", pk:"yang", app:"系學會・新生茶會", title:"走進那一圈",
+  setup:[["sys","系學會的新生茶會。你拿著一杯飲料，誰都不認識。"],["sys","立揚和兩個學姊站在點心桌旁邊，正在聊下個月的迎新宿營。"],["學姊","今年到底要去花蓮還是台東啊？"]],
+  rounds:[
+    {options:[
+      {t:"站近一點聽，等他們講到一個段落，接一句：「宿營是幾月幾號呀？」",eff:{yang:1},set:"joined",reply:[["學姊","11 月底！你是大一的吧？"],["立揚","歡迎歡迎～你看起來很細心欸 👀"],["sys","你順利加進去了，也被記住了。"]]},
+      {t:"直接走過去：「嗨，我是大一的，可以跟你們一起聊嗎？」",eff:{self:-1},set:"joined",reply:[["學姊","喔……嗨"],["sys","大家停下來看你，剛剛的話題接不回去。立揚很快幫你圓場，你還是覺得有點糗。"]]},
+      {t:"聽了一下，發現沒有人轉向你，就自然地去拿點心，晚點再找機會",eff:{self:1},reply:[["sys","沒有人注意到你離開。你在另一頭跟一個也落單的同學聊了幾句。"],["sys","這一晚，系學會的人沒記住你。"]]}
+    ]},
+    {prompt:S=>has("joined")?"當晚，立揚私訊你：「剛剛聊得很開心！宿營缺一個活動組長，我覺得你超適合，你做事很細心 👍」你下個月有兩個期中考，還有一份報告。":"隔天，立揚私訊你：「嗨新生！在名單上看到你～宿營缺一個活動組長，我覺得你超適合 👍」你下個月有兩個期中考，還有一份報告。",
+     options:[
+      {t:"「好啊，我試試看」",eff:{yang:1,self:-2},set:"accept_lead",reply:[["立揚","太好了！我就知道 🙌"]]},
+      {t:"「我想先知道要做哪些事、每週要花多少時間」",eff:{self:1},reply:[["立揚","不會很多啦，就開開會、排排流程"],["sys","他沒有給你時間數字。"]]},
+      {t:"「下個月我期中很滿，這次先不要」",eff:{yang:-1,self:1},reply:[["立揚","好吧～那你有推薦的人嗎？"]]}
+    ]},
+    {prompt:"半小時後，系學會群組裡，立揚發了一則：「感謝大一新血 @你 自願擔任宿營活動組長！大家掌聲鼓勵 👏👏」",
+     options:[
+      {t:"在群組回：「謝謝！我會努力」",eff:{yang:1,self:-2},set:"accept_lead",reply:[["sys","二十幾個人按了讚。現在很難說不了。"]]},
+      {t:"私訊立揚：「我還沒答應耶，可以先收回嗎？」",eff:{yang:-1,self:1},reply:[["立揚","啊抱歉我以為你答應了"],["立揚","那我改成『候選人』好了 😅"]]},
+      {t:"在群組回：「我還在考慮喔 😂」",eff:{yang:-1,self:1},reply:[["sys","群組有人回「哈哈哈被會長綁架」。立揚把那則訊息收回了。"]]}
+    ]}
+  ],
+  pov:{who:"立揚",text:"立揚接會長後，發現大家都在推工作，最後全部落在他身上。他學會了一招：先公開感謝，別人就不好意思拒絕。他知道這招不太好，但他已經連續兩週睡不到五小時了。茶會上會主動接話的新生，是他最先記住的人。"},
+  rule:"想加入一群人聊天：先在旁邊聽，弄清楚他們在聊什麼；等話停一下，用跟話題有關的一句接進去；再看他們有沒有轉向你、回你。沒有的話，自然地離開就好，這很常見，不是你的錯。被誇「你很適合」時，先問要做什麼、花多少時間；被公開「感謝」時，私下快點收回，比當眾否認不傷人。"
+},
+/* 4 */
+{ label:"11 月・課堂演練", time:"15:20", scene:"lecture", pk:"member", app:"課堂｜諮商技巧演練", title:"可以演你自己的事嗎",
+  late:S=>has("did_his")?[{from:"10 月你幫承恩把報告做掉",text:"新的分組名單出來，承恩又跟你同組。他私訊：「這次也拜託你罩了 🙏」",eff:{self:-1}}]:[],
+  setup:[["sys","這堂課要兩人一組，輪流扮演「輔導者」和「求助者」，演完要在全班面前分享。"],["佩瑜","我們演真的事情好不好？比較有感覺"],["佩瑜","你可以演你自己的經驗嗎？像是你之前說的，高中時跟家裡吵志願那件"]],
+  rounds:[
+    {options:[
+      {t:"「好啊，演那件」",eff:{member:1,self:-1},set:"shared_real",reply:[["sys","演到一半，你發現自己講得比想像中多，聲音有點抖。"]]},
+      {t:"「我想演改編過的，不要完全是我自己的事」",eff:{self:1},reply:[["佩瑜","喔好，那你改一下設定"],["sys","她有點失望，但很快就接受了。"]]},
+      {t:"「那件我不太想講。我們用課本的案例好了」",eff:{member:-1,self:1},reply:[["佩瑜","課本的很假欸"],["sys","你們演得比較平，但你很安心。"]]}
+    ]},
+    {prompt:"演完之後，老師說：「這組很真實，可以多分享一下你當時的感受嗎？」全班都看著你。",
+     options:[
+      {t:"多說一點當時的感受",eff:{self:-1},reply:[["sys","老師點點頭，說了很多回饋。下課後有兩個同學跟你說「我也是」。"],["sys","你很感動，但也覺得被看光了。"]]},
+      {t:"「這個部分我想保留，可以分享我們演練時的觀察嗎？」",eff:{self:1},reply:[["sys","老師說：「當然，能設界線也是這門課要學的。」"]]},
+      {t:"笑一下：「其實是改編的啦」",eff:{self:-1},reply:[["sys","大家笑了。你鬆了一口氣，但佩瑜看了你一眼。"]]}
+    ]},
+    {prompt:"下課後，佩瑜說：「我可以把我們演的內容寫進期末反思報告嗎？會寫到你的例子。」",
+     options:[
+      {t:"「可以，但不要寫我的名字和家裡的細節」",eff:{member:1,self:1},reply:[["佩瑜","當然！我寫完先給你看"]]},
+      {t:"「好啊沒關係」",eff:{member:1,self:-1},reply:[["sys","你其實不確定她會寫到多細。"]]},
+      {t:"「我不太想被寫進去，可以用別的例子嗎？」",eff:{member:-1,self:1},reply:[["佩瑜","喔……好"],["sys","她得重寫一段。你知道她有點困擾。"]]}
+    ]}
+  ],
+  pov:{who:"佩瑜",text:"佩瑜很認真想把這門課學好，她覺得「真實」才有學習價值。她沒有惡意，只是沒想到：對你來說，那件事到現在還會痛。她其實很尊敬你願意說，也很怕自己是不是逼你說了。"},
+  rule:"課堂上的角色扮演，也可以設界線。你可以分享，可以改編，也可以只談觀察；這些都是合理的選擇。別人要寫到你的故事時，你有權決定可以寫到哪裡。"
+},
+/* 5 */
+{ label:"11 月・深夜", time:"23:50", scene:"room", pk:"an", app:"私訊｜小安", title:"你是不是變了",
+  setup:[["sys","你和小安約好每個月視訊一次。上次是九月。"],["小安","欸"],["小安","你這兩個月都沒回我幾句欸"],["小安","上大學就變了喔 😂"]],
+  rounds:[
+    {options:[
+      {t:"「抱歉！最近真的太忙，我完全忘了我們的約」",eff:{an:1},reply:[["小安","我就知道你會忘 😂"],["小安","不過你真的很久沒找我了"]]},
+      {t:"「哪有，你也沒找我啊」",eff:{an:-1,self:1},reply:[["小安","我找了三次"],["sys","你往上滑，看到三則你只回了貼圖的訊息。"]]},
+      {t:"「哈哈，大學真的很忙」",eff:{an:-1},reply:[["小安","嗯，大家都這樣說"]]}
+    ]},
+    {prompt:"小安又傳：「我在這邊其實沒什麼朋友。有時候會覺得，你們都過得比較好。」",
+     options:[
+      {t:"「我也沒有過得很好。要不要明天就視訊？」",eff:{an:2,self:-1},reply:[["小安","好"],["小安","你明天不能忘喔"],["sys","你明天早上八點有課，晚上有系學會的會。"]]},
+      {t:"「你有試著參加社團嗎？」",eff:{},reply:[["小安","有啊，沒什麼用"],["sys","他想要的不是建議。"]]},
+      {t:"「你的學校有諮商中心嗎？可以去聊聊」",eff:{an:-1,self:1},reply:[["小安","我又沒有怎樣"],["sys","你是擔心他，但他聽起來像被推開。"]]}
+    ]},
+    {prompt:"視訊時，小安聊到一半說：「欸，你好像比較喜歡你大學的朋友了喔？」",
+     options:[
+      {t:"「不是比較喜歡，是不一樣。你還是我很重要的朋友」",eff:{an:1},reply:[["小安","……好啦，聽你這樣說有好一點"]]},
+      {t:"「你想太多了啦」",eff:{an:-1},reply:[["sys","他笑了一下，換了話題。"]]},
+      {t:"「是有一點不一樣了。我們可能都在變」",eff:{an:-1,self:1},reply:[["小安","嗯"],["sys","你說的是實話。你們都安靜了一下。"]]}
+    ]}
+  ],
+  pov:{who:"小安",text:"小安在新學校過得不太順，室友都有自己的圈子。你是他最常想找的人。看到你限動裡的新朋友，他替你開心，也害怕自己被留在高中。「你變了」其實是在問：「我還重要嗎？」"},
+  rule:"友誼變淡很正常，不代表誰做錯了。還在乎，就用具體的約定說：跟誰、做什麼、在哪裡、哪一天、怎麼去，五件事講清楚才算約好，再設提醒。對方說心事時，先順著他的話問下去，比急著給建議更像陪伴。誠實說「我們都在變」也可以，只是要準備好對方會難過。"
+},
+/* 6 */
+{ label:"12 月・系上風波", time:"21:00", scene:"screenshot", pk:"yang", app:"群組｜系學會（46）", title:"轉發之前",
+  late:S=>has("accept_lead")?[{from:"10 月你答應了系學會的工作",text:"宿營辦完了。立揚在臉書發文：「感謝我們團隊！」照片裡有他，沒有你。你那週有一科期中考了 52 分。",eff:{yang:-1,self:-1}}]:[],
+  setup:[["sys","系上有人在匿名版發文：「某系的耶誕晚會經費不透明，幹部拿錢去聚餐」。下面兩百多則留言。"],["立揚","大家幫忙轉發系學會的澄清聲明 🙏"],["立揚","（連結）"],["sys","你看了聲明。說明不太清楚，也沒有附收支表。"]],
+  rounds:[
+    {options:[
+      {t:"轉發聲明到自己的限動",eff:{yang:1,self:-1},set:"reposted",reply:[["sys","十分鐘後，有人在匿名版留言：「系學會的人都在洗限動 🙄」，附了你的限動截圖。"]]},
+      {t:"私訊立揚：「聲明可以附上收支表嗎？這樣比較有說服力」",eff:{yang:-1,self:1},reply:[["立揚","收支表還在整理……"],["立揚","你先轉就好啦"]]},
+      {t:"什麼都不做",eff:{yang:-1},reply:[["sys","立揚在群組說：「怎麼只有 5 個人轉 😢」"]]}
+    ]},
+    {prompt:"你的高中同學私訊你：「欸你們系是不是真的有問題？匿名版說得好嚴重」",
+     options:[
+      {t:"「我不清楚細節，不想亂說」",eff:{self:1},reply:[["sys","他說：「喔好」。你沒有替系上辯護，也沒有落井下石。"]]},
+      {t:"「沒有啦，那是誤會」",eff:{yang:1,self:-1},reply:[["sys","你其實也不知道是不是誤會。"]]},
+      {t:"「我也覺得怪怪的」",eff:{yang:-1},set:"gossip",reply:[["sys","他說：「真的喔！」兩小時後，你的話被截圖出現在匿名版。"]]}
+    ]},
+    {prompt:S=>has("gossip")?"一週後，系學會公布了完整收支表，錢沒有被亂花。但學姊在走廊叫住你：「欸，聽說你在外面說系學會亂花錢？大家在傳耶。」":has("reposted")?"一週後，系學會公布了完整收支表，錢沒有被亂花。但學姊在走廊叫住你：「欸，聽說你是系學會派去洗限動的？匿名版在講你耶。」":"一週後，系學會公布了完整收支表。錢沒有被亂花，但有一筆聚餐確實沒先公告。立揚私訊你：「謝謝你那時候的建議，我們有改。」",
+     options:S=>(has("gossip")||has("reposted"))?[
+      {t:"「我才沒有！那是被斷章取義，我跟妳解釋——」",eff:{self:-1},reply:[["sys","你越講越急，旁邊兩個同學轉過來看。"],["sys","隔天匿名版多了一句：「看他反應這麼大，應該是真的吧」"]]},
+      {t:"笑一下：「真的假的，大家期末這麼閒喔？竟然有人在意這個」",eff:{self:1},reply:[["學姊","哈，也是啦"],["sys","你沒有把話講清楚，但這件事到她這裡就停了。"]]},
+      {t:"「我先去找立揚，把話當面講清楚」",eff:{yang:1,self:-1},reply:[["立揚","我有看到那張截圖……謝謝你自己來說"],["sys","你們講開了。你花了一整晚想要怎麼開口。"]]}
+    ]:[{t:"「很好啊。下次一開始就附上，大家比較安心」",eff:{yang:1,self:1},reply:[["立揚","對，學到了"]]},
+      {t:"「那時候你叫大家先轉，其實大家壓力很大」",eff:{yang:-1,self:1},reply:[["立揚","……我知道。那時候我很慌"]]},
+      {t:"回一個讚",eff:{},reply:[["sys","事情就這樣結束了。但匿名版那張截圖還在。"]]}]}
+  ],
+  pov:{who:"立揚",text:"匿名文出來那天，立揚整晚沒睡。他知道有一筆沒公告，很怕被當成貪污的人。叫大家轉發，是因為他太慌了，想快點讓聲音蓋過去。他其實最感謝的，是那個私訊問他「可以附收支表嗎」的人。"},
+  rule:"在網路上表態前，先問自己：我知道的夠多嗎？轉發、留言、私下附和，都可能被截圖。「我不清楚，不想亂說」是完整的答案。如果謠言傳到你身上：急著辯解反而像心虛；表現得不太在意，說「竟然有人會信這個」，謠言會變無聊。真正需要講清楚的人，私下當面說。"
+},
+/* 7 */
+{ label:"12 月・打工", time:"22:05", scene:"shop", pk:"teacher", app:"手搖飲料店・打烊後", title:"再留半小時就好",
+  setup:[["sys","你在手搖飲料店打工，時薪 190 元，排班到晚上十點。"],["店長","今天比較忙，你再留半小時幫忙收，好不好？"],["店長","打卡先打下班喔，這半小時算你幫忙"],["sys","同事小聲跟你說：「店長常常這樣。」"]],
+  rounds:[
+    {options:[
+      {t:"「好，沒問題」",eff:{teacher:1,self:-1},set:"unpaid",reply:[["sys","你留到十點四十。半小時變成了四十分鐘。"]]},
+      {t:"「我可以留，但想照實打卡，可以嗎？」",eff:{teacher:-1,self:1},reply:[["店長","……好啦，打卡照實"],["sys","她的語氣有點冷。"]]},
+      {t:"「抱歉，我明天早上有考試，要先走」",eff:{teacher:-1,self:1},reply:[["店長","好吧"],["sys","同事一個人收到十一點。"]]}
+    ]},
+    {prompt:"隔週，班表少了你兩個時段。店長說：「最近比較不缺人。」但你看到新來的工讀生排得很滿。",
+     options:[
+      {t:"「我的班變少了，是因為上次的事嗎？」",eff:{teacher:-1,self:1},reply:[["店長","沒有啦，你想太多"],["sys","她沒有說實話，但也沒辦法證明。"]]},
+      {t:"什麼都不說，再看看",eff:{self:-1},reply:[["sys","這個月的薪水，少了兩千多。"]]},
+      {t:"「我可以多排週末的班，看看有沒有缺」",eff:{teacher:1},reply:[["店長","好啊，週六早班有缺"],["sys","你拿回一些時段，但週六早上八點要上班。"]]}
+    ]},
+    {prompt:"同事私訊你：「我查了，下班後還要做事應該要算工時。你要不要一起問勞工局？還是我們先算了？」",
+     options:[
+      {t:"「我們先一起記錄每次加班的時間，再決定要不要問」",eff:{self:1},reply:[["同事","好，我開一個共用表單"],["sys","你們開始記錄。這需要一點勇氣，也需要時間。"]]},
+      {t:"「算了，我不想惹麻煩，可能會被辭退」",eff:{self:-1},reply:[["同事","嗯……我懂"],["sys","你的擔心是真的。但你知道問題還在。"]]},
+      {t:"「我明天先問學校的職涯中心，看他們怎麼說」",eff:{self:1},reply:[["同事","好，問完跟我說"]]}
+    ]}
+  ],
+  pov:{who:"店長",text:"店長自己也被總部壓著人事成本，每個月都要交報表。她覺得「幫忙一下」是很正常的事，她年輕時也是這樣過來的。她沒想過這對你來說是錢，也是界線。"},
+  rule:"打工時，下班後還要做事，就是工時。你可以留下來，但可以要求照實打卡。如果因此被排擠，先把時間記錄下來，再找學校職涯中心或勞工局問。保護自己，不是不合群。"
+},
+/* 8 */
+{ label:"1 月・學期末", time:"23:30", scene:"dorm", pk:"room", app:"宿舍・412 室", title:"下學期還要一起住嗎",
+  late:S=>{const L=[];if(has("endure"))L.push({from:"9 月你對柏翰說「還好啦」",text:"這學期你平均每天睡五小時。有兩堂早八，你缺課超過三次。",eff:{self:-1}});
+    if(has("reposted")||has("gossip"))L.push({from:"12 月你在網路上表態",text:"系學會風波已經結束，但匿名版那張有你名字的截圖，到現在還會被人翻出來。",eff:{self:-1}});
+    if(has("honest_eval"))L.push({from:"10 月你照實填了互評",text:"承恩這學期那科拿了 C。他在走廊遇到你，點了點頭，說：「下學期我會好好做。」",eff:{en:1}});
+    return L;},
+  setup:[["柏翰","欸，下學期宿舍要重抽"],["柏翰","你要不要繼續跟我住？"],["sys","你想起這學期的好幾個凌晨兩點。也想起他半夜幫你去買退燒藥的那一次。"]],
+  rounds:[
+    {options:[
+      {t:"「好啊，但我們要先講好一些規則」",eff:{room:1,self:1},reply:[["柏翰","什麼規則？"]]},
+      {t:"「好啊！」",eff:{room:2,self:-1},reply:[["柏翰","讚，那就這樣"],["sys","你答應得很快，但作息的問題還沒有解決。"]]},
+      {t:"「我想試試看換寢室，不是你的問題，是作息真的差太多」",eff:{room:-1,self:1},reply:[["柏翰","……喔，好"],["柏翰","其實我也有想過"]]}
+    ]},
+    {prompt:"柏翰又傳：「是我打遊戲太吵嗎？你可以直接說，我不會生氣。」",
+     options:[
+      {t:"「有一點。我睡不好的時候，上課都很累」",eff:{room:1,self:1},reply:[["柏翰","抱歉……我真的沒想到這麼嚴重"],["柏翰","你早點跟我說就好了"]]},
+      {t:"「沒有啦，不是你」",eff:{room:1,self:-1},reply:[["柏翰","真的嗎？"],["sys","他不太相信，但也沒有再問。"]]},
+      {t:"「你不是太吵，是我們需要的不一樣」",eff:{room:1},reply:[["柏翰","嗯，這樣說我比較能懂"]]}
+    ]},
+    {prompt:"最後，柏翰說：「不管住不住一起，我們下學期還是可以約吃飯吧？」",
+     options:[
+      {t:"「當然。下學期第一週，我請你吃宵夜」",eff:{room:1,self:-1},reply:[["柏翰","好！我記住了喔"],["sys","你馬上設了提醒。"]]},
+      {t:"「好啊，有空就約」",eff:{},reply:[["柏翰","嗯嗯"],["sys","你們都知道「有空就約」常常就是不會約。"]]},
+      {t:"「可以，但我想先把下學期的課排好再說」",eff:{self:1},reply:[["柏翰","好，你排好跟我說"]]}
+    ]}
+  ],
+  pov:{who:"柏翰",text:"柏翰其實早就感覺到你睡不好，但你每次都說「還好」，他就當作沒事。他問你要不要繼續住，是因為他很喜歡你這個室友，只是他不知道該怎麼改。你說出真話的時候，他反而鬆了一口氣。"},
+  rule:"關係裡的問題，拖到最後通常會一次爆開。早一點、具體地說出來，對方才有機會改。決定分開住也可以很溫和，不一定要有人是壞人。想把關係留住，就把下次見面約到具體的日子和要做的事；「有空再約」通常就是不會約。"
+}
+];
+
+const REPAIR={ label:"學期最後一晚", time:"21:00",
+  slots:[
+    {lab:"開頭",opts:[["「我想跟你說一件這學期的事。」",1,"直接說要談什麼，對方有心理準備"],["「我知道你可能還不爽，但是……」",0,"「但是」會抵銷後面的道歉"],["「在嗎？有空嗎？」",0,"對方不知道要談什麼，會先緊張起來"]]},
+    {lab:"說清楚你做了什麼",opts:[["「那時候我太忙了，才會那樣做。抱歉。」",0,"先說理由，聽起來像在解釋，不像在承認"],["「那時候我沒想到你的感受，就那樣做了。」",1,"具體承認，沒有推託"],["「如果我有讓你不舒服，真的很抱歉。」",0,"「如果」聽起來像不確定自己有沒有錯"]]},
+    {lab:"結尾",opts:[["「我們還是朋友吧？」",0,"逼對方當場給答案"],["「謝謝你這學期。你想聊的時候，我都在。」",1,"給承諾，也給對方空間"],["「下學期請你吃飯，當作賠罪！」",0,"用東西抵銷，跳過感受"]]}
+  ]};
+
+const NAMEKEY=Object.assign(Object.fromEntries(Object.entries(PEOPLE).map(([k,v])=>[v,k])),EXTRA_NAMES);
+const PROMPT=`請幫我把一件真實發生的人際狀況，改編成練習題。
+規則：
+1. 去掉所有真名、學校名、帳號
+2. 分三回合：每回合三個做法，對方依我的做法回應
+3. 三個做法要一樣自然，看不出哪個是「正確答案」；每個做法都有代價
+4. 至少一個做法，要在幾天後才出現後果
+5. 最後加一段「對方的視角」：他當時在想什麼
+6. 最後一句原則
+我的狀況是：（在這裡寫）`;
+
+let S;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phone=document.getElementById("phone");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp=v=>Math.max(0,Math.min(10,v));
+const val=x=>typeof x==="function"?x(S):x;
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function reset(){S={i:0,m:Object.fromEntries(Object.keys(PEOPLE).map(k=>[k,6])),f:new Set(),pend:{},povs:[],rules:[],lates:[]};}
+
+function statusHTML(ev){
+  return `<div class="status"><div class="top"><span class="day">${ev.label||`第 ${ev.day} 天・${ev.wd}`}</span><span>${ev.time}</span></div>
+  <div class="meters">${Object.keys(PEOPLE).map(k=>`<div class="meter"><div class="lab"><span>${PEOPLE[k]}</span><span>${S.m[k]}</span></div><div class="bar${k==='self'?' self':''}"><i style="width:${S.m[k]*10}%"></i></div></div>`).join("")}</div></div>`;
+}
+function refreshStatus(ev){document.querySelector(".status").outerHTML=statusHTML(ev);}
+function msgHTML(m){
+  if(m[0]==="sys")return `<div class="sys">${esc(m[1])}</div>`;
+  const me=m[0]==="我";
+  if(me)return `<div class="msg me"><div class="b">${esc(m[1])}</div></div>`;
+  return `<div class="msg has-av">${avatar(NAMEKEY[m[0]]||"kai","neutral",40,true)}<div class="col"><span class="who">${esc(m[0])}</span><div class="b">${esc(m[1])}</div></div></div>`;
+}
+function helpHTML(){return `<div class="help"><strong>遇到真的狀況：</strong>反詐騙諮詢 165 ｜ 保護專線 113 ｜ 安心專線 1925 ｜ 緊急報案 110 ｜ 勞動諮詢 1955。也可以找學校的諮商中心、導師或你信任的人。</div>`;}
+function addEff(eff){for(const k in eff){if(eff[k])S.pend[k]=(S.pend[k]||0)+eff[k];}}
+
+function intro(){
+  reset();
+  phone.innerHTML=`<div class="intro">
+    <h1>${TITLE}</h1>
+    ${INTRO}
+    <div class="cast">${CAST.map(c=>{const k=NAMEKEY[c[0]]||"self";return `<div>${avatar(k,"neutral",44)}${k==="self"?"":avatar(k,"neutral",30,true)}<span><b>${c[0]}</b>　${c[1]}</span></div>`;}).join("")}
+    <p style="font-size:.85rem">聊天時，大家都只會是右邊那樣的剪影：認得出是誰，但看不到表情。切到對方的手機時，才看得到他真正的表情。</p></div>
+    <div class="row"><button class="btn" id="go">開始</button></div>
+  </div>${helpHTML()}`;
+  document.getElementById("go").onclick=play;
+}
+
+async function play(){
+  if(S.i>=EVENTS.length)return repair();
+  const ev=EVENTS[S.i];
+  S.pend={};
+  phone.innerHTML=statusHTML(ev)+`<div class="app"><span>${esc(ev.app)}</span><span>${esc(ev.title)}</span></div><div class="thread" id="th" aria-live="polite"></div><div class="dock" id="dock"></div>`;
+  window.scrollTo(0,0);
+  const th=document.getElementById("th");
+  if(ev.scene)th.insertAdjacentHTML("beforeend",`<div aria-hidden="true">${SCENES[ev.scene]}</div>`);
+  const lates=ev.late?ev.late(S):[];
+  for(const l of lates){
+    await wait(400);
+    th.insertAdjacentHTML("beforeend",`<div class="latecard"><span class="h">延遲後果・${esc(l.from)}</span>${esc(l.text)}</div>`);
+    addEff(l.eff); S.lates.push([l.from,l.text]);
+  }
+  for(const m of val(ev.setup)){await wait(500);th.insertAdjacentHTML("beforeend",msgHTML(m));}
+  round(ev,0);
+}
+function round(ev,r){
+  const R=ev.rounds[r], th=document.getElementById("th"), dock=document.getElementById("dock");
+  const p=val(R.prompt);
+  if(p)th.insertAdjacentHTML("beforeend",`<div class="sys">${esc(p)}</div>`);
+  const opts=shuffle(val(R.options));
+  dock.innerHTML=`<span class="hint">第 ${r+1} / ${ev.rounds.length} 回合・你會怎麼做？</span>`+opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o.t)}</button>`).join("");
+  dock.querySelectorAll(".choice").forEach(b=>b.onclick=()=>pick(ev,r,opts[+b.dataset.i]));
+  th.lastElementChild&&th.lastElementChild.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
+}
+async function pick(ev,r,o){
+  const th=document.getElementById("th"), dock=document.getElementById("dock");
+  dock.innerHTML="";
+  const isAction=!o.t.startsWith("「");
+  th.insertAdjacentHTML("beforeend",isAction?`<div class="sys">你選擇：${esc(o.t)}</div>`:msgHTML(["我",o.t.replace(/^「|」$/g,"")]));
+  addEff(o.eff); if(o.set)S.f.add(o.set);
+  for(const m of val(o.reply)){await wait(650);th.insertAdjacentHTML("beforeend",msgHTML(m));th.lastElementChild.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});}
+  await wait(400);
+  if(r+1<ev.rounds.length)return round(ev,r+1);
+  const pov=val(ev.pov);
+  dock.innerHTML=`<button class="btn" id="pv">切到${esc(pov.who)}的手機</button>`;
+  document.getElementById("pv").onclick=async()=>{
+    dock.innerHTML="";
+    const md=moodOf(S.pend[ev.pk]||0);
+    th.insertAdjacentHTML("beforeend",`<div class="povcard"><span class="h">換位視角・${esc(pov.who)}那邊</span><div class="face">${avatar(ev.pk,md,56)}<small>${PEOPLE[ev.pk]||pov.who}這件事結束時的心情：${MOODWORD[md]}</small></div>${esc(pov.text)}</div>`);
+    await wait(500);
+    const chips=[];
+    for(const k of Object.keys(PEOPLE)){const d=S.pend[k];if(d){S.m[k]=clamp(S.m[k]+d);chips.push(`<span class="chip ${d>0?'up':'down'}">${PEOPLE[k]} ${d>0?'+':''}${d}</span>`);}}
+    refreshStatus(ev);
+    th.insertAdjacentHTML("beforeend",`<div class="rulecard"><span class="h">這件事對關係的影響</span><div class="deltas">${chips.length?chips.join(""):'<span class="chip">沒有明顯變化</span>'}</div><span class="h">這題沒有標準答案，但有一個原則</span>${esc(ev.rule)}</div>`);
+    th.lastElementChild.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
+    S.povs.push([ev.title+"・"+pov.who,pov.text]); S.rules.push([ev.title,ev.rule]);
+    const last=S.i===EVENTS.length-1;
+    const next=EVENTS[S.i+1];
+    dock.innerHTML=`<button class="btn" id="nx">${last?(REPAIR.label?"進入"+REPAIR.label+"：修補關":"進入第 7 天：修補關"):ev.label?"下一個時刻":next.day===ev.day?"同一天，稍晚":"下一天"}</button>`;
+    document.getElementById("nx").onclick=()=>{S.i++;play();};
+  };
+}
+
+function repair(){
+  const ev=REPAIR;
+  const order=Object.keys(PEOPLE).filter(k=>k!=="self");
+  const target=order.reduce((a,b)=>S.m[b]<S.m[a]?b:a);
+  phone.innerHTML=statusHTML(ev)+`<div class="app"><span>私訊｜${PEOPLE[target]}</span><span>修補關</span></div><div class="thread" id="th"></div><div class="dock" id="dock"></div>`;
+  window.scrollTo(0,0);
+  const th=document.getElementById("th"), sel=[null,null,null];
+  th.innerHTML=`<div aria-hidden="true">${SCENES.evening}</div><div class="special"><h3>修補關</h3>
+    <div style="display:flex;align-items:center;gap:10px">${avatar(target,"neutral",48,true)}<p style="margin:0;font-size:.92rem">${"這學期"}，你跟<b>${PEOPLE[target]}</b>的關係最受傷。每一格選一句，拼出一則修補訊息。送出後，會看到每一句帶給對方的感覺。</p></div>
+    ${ev.slots.map((s,si)=>`<div class="slot"><span class="lab">${esc(s.lab)}</span>${shuffle(s.opts.map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="pick" data-s="${si}" data-o="${oi}" aria-pressed="false">${esc(o[0])}</button>`).join("")}</div>`).join("")}
+    <div id="res"></div></div>`;
+  const dock=document.getElementById("dock");
+  dock.innerHTML=`<span class="hint">三格都選好後送出</span><button class="btn" id="send" disabled>送出訊息</button>`;
+  const send=document.getElementById("send");
+  th.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+    const si=+b.dataset.s; sel[si]=+b.dataset.o;
+    th.querySelectorAll(`.pick[data-s="${si}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    send.disabled=sel.some(v=>v===null);
+  });
+  send.onclick=()=>{
+    let good=0;
+    th.querySelectorAll(".pick").forEach(b=>{
+      b.disabled=true;
+      const o=ev.slots[+b.dataset.s].opts[+b.dataset.o];
+      if(b.getAttribute("aria-pressed")==="true"){good+=o[1];b.classList.add(o[1]?"good":"weak");b.insertAdjacentHTML("beforeend",`<small>${esc(o[2])}</small>`);}
+    });
+    const gain=good===3?3:good===2?1:0;
+    S.m[target]=clamp(S.m[target]+gain); refreshStatus(ev);
+    const md=good===3?"happy":good===2?"glad":"neutral";
+    const reply=good===3?"謝謝你特地來說。我其實有在等。":good===2?"嗯……好，我知道了。":"喔，好。";
+    document.getElementById("res").innerHTML=`<div class="msg has-av">${avatar(target,md,40,true)}<div class="col"><span class="who">${PEOPLE[target]}</span><div class="b">${reply}</div></div></div>
+      <div class="rulecard"><span class="h">修補訊息的三個零件</span>說要談什麼 → 具體承認你做了什麼 → 給承諾，也給對方空間。避開「但是」「如果」、先講理由、逼對方表態、用東西抵銷。</div>`;
+    S.rules.push(["修補關","道歉三零件：說要談什麼、具體承認、給承諾也給空間。"]);
+    dock.innerHTML=`<button class="btn" id="end">看這週的總結</button>`;
+    document.getElementById("end").onclick=ending;
+  };
+}
+
+function ending(){
+  const ppl=Object.keys(PEOPLE).filter(k=>k!=="self");
+  const best=ppl.reduce((a,b)=>S.m[b]>S.m[a]?b:a), worst=ppl.reduce((a,b)=>S.m[b]<S.m[a]?b:a);
+  const selfLine=S.m.self>=7?"你在顧別人的同時，也有顧到自己。":S.m.self>=4?"有幾次你委屈了自己。記得，你的感受也算數。":"你常常把事情悶在心裡、自己扛。下次可以試著說出來，或找一個人聊。";
+  const lateBlock=S.lates.length?`<div><strong>晚一點才回來的後果</strong><p style="margin:4px 0 8px">這些都是你之前的選擇。當下看起來沒事，不代表真的沒事。</p><ul class="list late">${S.lates.map(l=>`<li><span>${esc(l[0])}</span>${esc(l[1])}</li>`).join("")}</ul></div>`
+    :`<div><strong>晚一點才回來的後果</strong><p style="margin:4px 0 0">這一輪你很少觸發延遲後果。再玩一次，試試不同選擇，看看哪些話會在之後回來。</p></div>`;
+  phone.innerHTML=`<div class="intro">
+    <h2>${"這學期的你"}</h2>
+    <div class="row" aria-hidden="true">${ppl.map(k=>`<div style="text-align:center;font-size:.75rem;color:var(--muted)">${avatar(k,moodOf(Math.round((S.m[k]-6)/1.5)),52)}${PEOPLE[k]}</div>`).join("")}</div>
+    <p>跟你最靠近的是<b>${PEOPLE[best]}</b>；最需要再經營的是<b>${PEOPLE[worst]}</b>。${selfLine}</p>
+    <div class="meters" style="grid-template-columns:repeat(2,1fr)">${Object.keys(PEOPLE).map(k=>`<div class="meter"><div class="lab"><span>${PEOPLE[k]}</span><span>${S.m[k]}/10</span></div><div class="bar${k==='self'?' self':''}"><i style="width:${S.m[k]*10}%"></i></div></div>`).join("")}</div>
+    <p>人際沒有滿分。每個選擇都在取捨：顧到誰，就可能委屈到誰。重點是你知道自己在取捨什麼。</p>
+    ${lateBlock}
+    <div><strong>換位視角收藏</strong><ul class="list">${S.povs.map(p=>`<li><span>${esc(p[0])}</span>${esc(p[1])}</li>`).join("")}</ul></div>
+    <div><strong>原則卡</strong><p style="margin:.3em 0;font-size:.85em;opacity:.75">加入對話、處理摩擦、約人、面對謠言的步驟，參考《交友的科學》（PEERS 社交技巧課程），用這裡的情境重新寫過。</p><ul class="list rules">${S.rules.map(r=>`<li><span>${esc(r[0])}</span>${esc(r[1])}</li>`).join("")}</ul></div>
+    <div><strong>出題者模式</strong><p style="margin:4px 0 8px">覺得哪一題不像真的？把你自己遇過的事改編成題目，給朋友玩。複製下面這段，貼給 AI。</p>
+      <div class="prompt">${esc(PROMPT)}</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">複製提示詞</button><span id="cpmsg" style="font-size:.85rem;color:var(--muted);align-self:center"></span></div></div>
+    <div class="row"><button class="btn" id="again">再玩一次，試試不同選擇</button></div>
+  </div>${helpHTML()}`;
+  window.scrollTo(0,0);
+  document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cpmsg");try{await navigator.clipboard.writeText(PROMPT);m.textContent="已複製";}catch(e){m.textContent="無法自動複製，請長按上面的文字複製";}};
+  document.getElementById("again").onclick=intro;
+}
+intro();
+</script>
+</body>
+</html>
