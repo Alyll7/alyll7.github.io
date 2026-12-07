@@ -494,7 +494,7 @@ const EVENTS=[
     ]}
   ],
   pov:{who:"小安",text:"他在新班其實也很緊張，每天都在努力融入。想帶同學一起，是怕好久沒見會冷場；一直回群組，是怕錯過新班的梗又變回局外人。他很想念以前跟你在同一班的時候。"},
-  rule:"朋友有了新圈子，不代表你被取代了。直接說出你想要的相處方式，比吃醋或默默退出有用。對方分心時，好奇地問一句，通常比糾正他更能把人拉回來。"
+  rule:"朋友有了新圈子，不代表你被取代了。直接說出你想要的相處方式，比吃醋或默默退出有用。想跟他的新朋友混熟，先聽他們在聊什麼，找到共同興趣再接話。對方分心時，好奇地問一句，通常比糾正他更能把人拉回來。"
 },
 /* 2 */
 { day:2, wd:"週二", time:"12:30", scene:"classroom", pk:"hao", app:"私訊｜子豪", title:"兄弟幫個忙",
@@ -839,7 +839,7 @@ function ending(){
     <p>人際沒有滿分。每個選擇都在取捨：顧到誰，就可能委屈到誰。重點是你知道自己在取捨什麼。</p>
     ${lateBlock}
     <div><strong>換位視角收藏</strong><ul class="list">${S.povs.map(p=>`<li><span>${esc(p[0])}</span>${esc(p[1])}</li>`).join("")}</ul></div>
-    <div><strong>原則卡</strong><ul class="list rules">${S.rules.map(r=>`<li><span>${esc(r[0])}</span>${esc(r[1])}</li>`).join("")}</ul></div>
+    <div><strong>原則卡</strong><p style="margin:.3em 0;font-size:.85em;opacity:.75">部分步驟參考《交友的科學》（PEERS 社交技巧課程），用這裡的情境重新寫過。</p><ul class="list rules">${S.rules.map(r=>`<li><span>${esc(r[0])}</span>${esc(r[1])}</li>`).join("")}</ul></div>
     <div><strong>出題者模式</strong><p style="margin:4px 0 8px">覺得哪一題不像真的？把你自己遇過的事改編成題目，給朋友玩。複製下面這段，貼給 AI。</p>
       <div class="prompt">${esc(PROMPT)}</div>
       <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">複製提示詞</button><span id="cpmsg" style="font-size:.85rem;color:var(--muted);align-self:center"></span></div></div>

@@ -621,7 +621,7 @@ const EVENTS=[
     ]}
   ],
   pov:{who:"媽媽",text:"她幫你排好志願，是她表達愛的方式：替你把路鋪好。聽到你說「我也會怕」，她才發現你不是任性，是認真想過的。「你要負責」不是威脅，是她在學著放手。"},
-  rule:"跟家人意見不同時，說出你的擔心，比說出你的立場更容易被聽懂。爭取到自己做決定之後，也要接住它的重量。"
+  rule:"跟家人意見不同時，先聽完，用自己的話說回去（「你是怕我以後找不到工作」），再說出你的擔心。說擔心比說立場更容易被聽懂。爭取到自己做決定之後，也要接住它的重量。"
 },
 /* 7 */
 { label:"4 月・放榜前夜", time:"22:40", scene:"room", pk:"zhe", app:"私訊｜阿哲", title:"我是不是很失敗",
@@ -672,7 +672,7 @@ const EVENTS=[
     ]}
   ],
   pov:{who:"小安",text:"高一的時候，他在班上只認識你，你是他的第一個朋友。要分開讓他很不安。他說「以後很少見了吧」，是在試探你是不是還在乎這段友誼。那張卡片，他寫了三個晚上。"},
-  rule:"分開不代表結束。具體的約定（每月視訊、每週分享一件事）比「一定會常見面」更能維持友誼。容易忘記的人，可以當場設提醒，這本身就是一種在乎。"
+  rule:"分開不代表結束。具體的約定（每月視訊、每週分享一件事）比「一定會常見面」更能維持友誼。約見面時，把跟誰、做什麼、在哪、哪天、怎麼去講清楚，才算約好。容易忘記的人，可以當場設提醒，這本身就是一種在乎。"
 }
 ];
 
@@ -837,7 +837,7 @@ function ending(){
     <p>人際沒有滿分。每個選擇都在取捨：顧到誰，就可能委屈到誰。重點是你知道自己在取捨什麼。</p>
     ${lateBlock}
     <div><strong>換位視角收藏</strong><ul class="list">${S.povs.map(p=>`<li><span>${esc(p[0])}</span>${esc(p[1])}</li>`).join("")}</ul></div>
-    <div><strong>原則卡</strong><ul class="list rules">${S.rules.map(r=>`<li><span>${esc(r[0])}</span>${esc(r[1])}</li>`).join("")}</ul></div>
+    <div><strong>原則卡</strong><p style="margin:.3em 0;font-size:.85em;opacity:.75">部分步驟參考《交友的科學》（PEERS 社交技巧課程），用這裡的情境重新寫過。</p><ul class="list rules">${S.rules.map(r=>`<li><span>${esc(r[0])}</span>${esc(r[1])}</li>`).join("")}</ul></div>
     <div><strong>出題者模式</strong><p style="margin:4px 0 8px">覺得哪一題不像真的？把你自己遇過的事改編成題目，給朋友玩。複製下面這段，貼給 AI。</p>
       <div class="prompt">${esc(PROMPT)}</div>
       <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">複製提示詞</button><span id="cpmsg" style="font-size:.85rem;color:var(--muted);align-self:center"></span></div></div>
