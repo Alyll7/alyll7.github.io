@@ -104,10 +104,60 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .meter .lab span:first-child{display:flex;align-items:center;gap:3px}
 @keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+.modnav{max-width:430px;margin:0 auto 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 8px}
+.modnav button{font:inherit;font-size:.88rem;font-weight:700;border-radius:12px;padding:8px 4px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.modnav button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.choice:disabled{opacity:.5;cursor:default}
+.cluecard{background:var(--card);border:1.5px dashed var(--accent);border-radius:14px;padding:10px 14px;font-size:.9rem;animation:pop .3s ease-out}
+.cluecard .h{display:block;font-size:.75rem;font-weight:700;color:var(--accent)}
+.cluecard.ok{border-style:solid;border-color:var(--up)} .cluecard.ok .h{color:var(--up)}
+.cluecard.no{border-style:solid;border-color:var(--down)} .cluecard.no .h{color:var(--down)}
+.cluecard small{color:var(--muted)}
+.inrow{display:flex;gap:8px}
+.inrow textarea{flex:1;font:inherit;font-size:.95rem;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink);resize:vertical;min-height:44px}
+textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scard{background:var(--card);border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px;font-size:.9rem}
+.scard>b{color:var(--accent);font-size:.8rem}
+.scard dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.scard dt{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.scard dd{margin:0}
+.coach{background:var(--late);border-radius:12px;padding:8px 12px;font-size:.88rem;animation:pop .3s ease-out}
+.coach b{display:block;font-size:.75rem;color:var(--late-ink)}
+.coach .q{font-weight:700}.coach .q.good{color:var(--up)}.coach .q.bad{color:var(--down)}.coach .q.mid{color:var(--late-ink)}
+.inner{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.rulecard ul{margin:0;padding-left:1.2em}
+.intro .choice small{color:var(--muted)}
+.ctabs{position:sticky;top:0;z-index:3;background:var(--phone);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.ctab{font:inherit;font-size:.88rem;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:12px 4px 9px;cursor:pointer}
+.ctab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.stamp{display:inline-block;font-size:.75rem;color:var(--accent);border:1.5px solid var(--accent);padding:1px 8px;border-radius:4px;transform:rotate(-2deg);align-self:flex-start}
+details.src{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.src summary{cursor:pointer;padding:12px 14px;font-weight:700}
+.sbody{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.evi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--phone);display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.evi p{margin:0;color:var(--ink)}
+.evi.marked{border-color:var(--accent);background:var(--accent-soft)}
+.mark{font:inherit;font-size:.82rem;font-weight:700;align-self:flex-start;background:none;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 12px;cursor:pointer}
+.mark[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.shot{border:2px solid var(--ink);border-radius:14px;overflow:hidden;font-size:.88rem}
+.shot .bar{display:flex;justify-content:space-between;font-size:.75rem;padding:4px 10px;background:var(--ink);color:var(--phone);height:auto;border-radius:0}
+.shot .hd{padding:6px 10px;border-bottom:1px solid var(--line);font-weight:700;background:var(--card)}
+.shot .bd{padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.bub{background:var(--them);border-radius:4px 14px 14px 14px;padding:4px 10px;display:inline-block}
+.shot .me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-radius:14px 4px 14px 14px;padding:4px 10px}
+.tm{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.clines{display:flex;flex-direction:column;gap:4px}
+.rank{font-family:var(--display);font-size:1.4rem;font-weight:900;color:var(--accent)}
+div.pick{cursor:default}
 </style>
 </head>
 <body>
+<nav class="modnav" aria-label="練習模組"><button data-m="fog" aria-selected="true">人際迷霧</button><button data-m="chat" aria-selected="false">私訊練習</button><button data-m="case" aria-selected="false">偵探案件</button></nav>
 <div class="phone" id="phone"></div>
+<div class="phone" id="chatv" hidden></div>
+<div class="phone" id="casev" hidden></div>
 <script>
 /* ───── 精細像素：一格一格畫，自動加陰影、亮面、外框與燈光抖色 ───── */
 const PXPAL={
@@ -531,7 +581,7 @@ const EVENTS=[
       {t:"「檔案先不傳，但我可以跟你聊我是怎麼寫的」",eff:{self:1},reply:[["小安","我只是參考啦，又不會抄"]]},
       {t:"「我寫得很爛啦，你看了會更亂」",eff:{an:-1},reply:[["小安","……好"],["sys","他聽得出你在推託。"]]}
     ]},
-    {prompt:S=>has("lent")?"半小時後，小安傳：「謝啦！你的架構好清楚，我照這個寫應該可以」":"小安說：「你不相信我喔？大家都會互相參考啊。」",
+    {prompt:S=>has("lent")?"半小時後，小安傳：「謝啦！你的架構好清楚，我照這個寫應該可以」":has("lent_ok")?"半小時後，小安傳：「看完你的，我覺得我的好普通……」":"小安說：「你不相信我喔？大家都會互相參考啊。」",
      options:[
       {t:"「如果內容太像，我們兩個都可能出事。我陪你列你自己的大綱好嗎？」",eff:{an:1,self:-1},reply:[["小安","好……其實我是不知道要從哪裡開始寫"],["sys","你們列到凌晨一點半。"]]},
       {t:"「好啦，給你」",eff:{an:1,self:-2},set:"lent",reply:[["sys","後來你發現，他有好幾段的架構跟你幾乎一樣。"]]},
@@ -850,6 +900,720 @@ function ending(){
   document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cpmsg");try{await navigator.clipboard.writeText(PROMPT);m.textContent="已複製";}catch(e){m.textContent="無法自動複製，請長按上面的文字複製";}};
   document.getElementById("again").onclick=intro;
 }
+const TITLE_TXT='${TITLE}';
+const INTRO_HTML=`${INTRO}`;
+const NEXT_REPAIR=REPAIR.label?"進入"+REPAIR.label+"：修補關":"進入第 7 天：修補關";
+const NEXT_LABEL=(ev,next)=>ev.label?"下一個時刻":next.day===ev.day?"同一天，稍晚":"下一天";
+
+/* ───── 隨機真相（高三） ───── */
+const TRUTHS={
+0:{a:{name:"阿哲考爛了，想知道是不是只有他這樣"},
+   b:{name:"阿哲是被他爸逼著來問你的",pov:{who:"阿哲",text:"那天阿哲的爸爸就站在他後面：「你那個同學考幾分？你問啊。」他不想問，也不敢不問。你回什麼，他爸都會拿來跟他比。他比較希望你給一個模糊的答案，讓他好交代，也讓他不用再被念一次。"}},
+   clues:[
+    {k:"阿哲的打字習慣",a:"他平常都打「ㄟ你考怎樣」，這次也是錯字一堆、打打停停。",b:"他平常都打「ㄟ你考怎樣」，這次卻打得很工整：「你幾級分？」"},
+    {k:"他傳訊息的時間",a:"18:30，他剛走出補習班，一個人在公車站。",b:"18:30，正好是他家吃晚餐的時間。"},
+    {k:"阿哲最近",a:"他最近午休都趴著，沒有在睡。",b:"他最近午休都趴著，沒有在睡。"}]},
+1:{a:{name:"媽媽怕你以後過得辛苦"},
+   b:{name:"媽媽需要一個在親戚面前說得出口的答案",pov:{who:"媽媽",text:"親戚群組每天都有人問「你家那個要考哪裡」。媽媽其實不是非要你讀醫，她是被問到怕了，需要一個說出口不會被看輕的答案。如果你給她一個講得清楚的設計系版本，她會比你想得更快接受。"}},
+   clues:[
+    {k:"媽媽的手機",a:"她最近一直在查醫學系的錄取分數。",b:"親戚群組裡，阿姨這週問了三次：「你家那個要考哪裡？」"},
+    {k:"媽媽跟爸爸的對話",a:"你聽到她說：「讀醫至少不用擔心餓死。」",b:"你聽到她說：「設計也不是不行，可是別人問起來，我要怎麼講？」"},
+    {k:"媽媽年輕時",a:"外婆說，媽媽以前想讀美工，被外公擋下來。",b:"外婆說，媽媽以前想讀美工，被外公擋下來。"}]},
+2:{a:{name:"小安寫不出來，想知道怎樣才算對"},
+   b:{name:"小安已經寫完了，只是想確認自己不會太差",pov:{who:"小安",text:"小安其實已經寫完了，只是一直覺得自己的很爛，想偷看一下別人的「標準」在哪裡。他不打算抄。你不肯給，他會覺得你不相信他；你給了，他看完反而更沒自信。他真正想聽的是：「你的長怎樣？我幫你看。」"}},
+   clues:[
+    {k:"小安的雲端資料夾",a:"資料夾叫「學習歷程」，裡面是空的。",b:"資料夾裡有一個「學習歷程_最終版_真的最終.pdf」，昨天就存了。"},
+    {k:"他今天在班上",a:"他一直問別人：「你們寫了幾頁？」",b:"他一直問別人：「你們寫了幾頁？」"},
+    {k:"輔導老師說",a:"老師說小安上週來問過，但只帶了一張空白的大綱。",b:"老師說小安上週拿了一份完整的稿子來，問「這樣會不會太普通」。"}]},
+3:{a:{name:"阿哲讀不下去、很慌，才一直鬧"},
+   b:{name:"阿哲那時候在處理家裡的事",pov:{who:"阿哲",text:"那天阿哲不是在玩。他爸在家裡摔東西，他媽一直傳訊息給他，他在讀書會一直看手機，是在回媽媽。他沒辦法當著大家說，只好用打鬧蓋過去。被你當眾趕走時，他覺得連唯一能待的地方都沒了。"}},
+   clues:[
+    {k:"他當時的手機畫面",a:"你瞄到的是遊戲畫面。",b:"你瞄到的是跟「媽」的聊天室，訊息一直跳。"},
+    {k:"他離開的樣子",a:"他說「好啦好啦」，拿了書包慢慢走。",b:"他說「我本來就要走了」，臉很紅，走得很快。"},
+    {k:"阿哲最近",a:"他最近數學小考都不及格。",b:"他最近數學小考都不及格。"}]},
+4:{a:{name:"宛臻很焦慮，靠比較確認自己沒落後"},
+   b:{name:"宛臻的時數有一半是假的，她讀不進去",pov:{who:"宛臻",text:"宛臻的計時器每天開十一個小時，但她有一半時間在發呆，或躲在廁所哭。她貼時數，是想說服自己還在努力。她問大家幾小時，是想知道是不是只有她在假裝。被拆穿的話，她會崩潰。"}},
+   clues:[
+    {k:"她的時數截圖",a:"「專注 11 小時 32 分，暫停 3 次」，吃飯也有暫停。",b:"「專注 11 小時 32 分，暫停 0 次」，連吃飯都沒暫停。"},
+    {k:"她凌晨的限動",a:"凌晨一點，她貼了一張整理好的筆記照。",b:"凌晨兩點，她貼了一首很悲傷的歌，十分鐘後刪掉。"},
+    {k:"她的成績",a:"她這次模擬考還是全班第三。",b:"她這次模擬考還是全班第三。"}]},
+5:{a:{name:"媽媽想替你把路鋪好"},
+   b:{name:"媽媽已經偷偷去聽過設計系的說明會",pov:{who:"媽媽",text:"媽媽上週請假，自己去聽了設計學院的家長說明會。她還是把志願全排成醫科，是想看你會不會為自己說話。如果你一句「隨便妳」就放棄，她會以為你沒有那麼想要。"}},
+   clues:[
+    {k:"媽媽的包包",a:"裡面有一疊醫學系的簡章。",b:"裡面有一個「設計學院・家長說明會」的資料袋。"},
+    {k:"媽媽上週",a:"她上週末跟阿姨講了一小時電話。",b:"她上週五請了假，說要「去辦點事」。"},
+    {k:"那張志願表",a:"志願表是用鉛筆寫的。",b:"志願表是用鉛筆寫的。"}]},
+6:{a:{name:"阿哲覺得自己什麼都上不了"},
+   b:{name:"阿哲上得了想讀的科大，但他爸覺得那不算",pov:{who:"阿哲",text:"阿哲知道自己有機會上一間科大的遊戲設計系，那是他偷偷想讀很久的。但他爸說「科大不算大學」。他說「我是不是很失敗」，是想問：我想要的東西，在別人眼裡就是失敗嗎？他需要有人說：你的選擇也算數。"}},
+   clues:[
+    {k:"他傳的落點分析",a:"一整排紅字：「不建議」。",b:"大多是紅字，但有一欄綠字「科大・數位遊戲設計：極有機會」，被他用筆圈起來。"},
+    {k:"阿哲的 IG",a:"他已經一個月沒發文了。",b:"他最近偷偷追蹤了好幾個遊戲設計系的學長姐。"},
+    {k:"他爸爸",a:"他爸常說：「考不上就去當兵。」",b:"他爸常說：「考不上就去當兵。」"}]},
+7:{a:{name:"小安要去高雄，怕交不到新朋友"},
+   b:{name:"小安其實沒上，要重考，不好意思說",pov:{who:"小安",text:"小安其實沒有上高雄的學校。他要去重考，但大家都在分享新學校，他說不出口，只好說「去高雄」。他怕的不是交不到朋友，是怕一年後你已經有新生活，而他還停在原地。那張卡片，他寫了三個晚上。"}},
+   clues:[
+    {k:"小安說到新學校時",a:"他說得出系名，還傳了宿舍照片。",b:"他每次都只說「高雄」，從來沒說是哪個學校、哪個系。"},
+    {k:"他的限動",a:"他轉發了學校迎新的貼文。",b:"他昨天發了一張補習班的傳單，五分鐘後刪掉。"},
+    {k:"放榜那天",a:"放榜那天，他很晚才回群組。",b:"放榜那天，他很晚才回群組。"}]}
+};
+
+const FX={
+ "0|直接告訴他分數":{b:{eff:{zhe:-2},reply:[["阿哲","……喔，好強"],["sys","五分鐘後，阿哲傳：「我爸剛剛又念了我半小時。」"]]}},
+ "0|「還好啦，跟上次差不多」":{b:{eff:{zhe:1,self:-1},reply:[["阿哲","好，謝啦"],["阿哲","這樣我比較好交代"]]}},
+ "0|「我不太想講分數耶，你還好嗎？」":{b:{eff:{zhe:1},reply:[["阿哲","我爸在我旁邊啦"],["阿哲","是他要我問你的"]]}},
+ "1|「我不想讀醫，我想讀設計」":{b:{eff:{mom:0,self:1},reply:[["媽媽","設計？"],["媽媽","那你要讓我知道，別人問起來，我要怎麼說"]]}},
+ "1|「好啦，我考慮看看」":{b:{eff:{mom:1,self:-2},set:"mom_yes",reply:[["媽媽","好，那我跟阿姨說你在考慮醫科"],["sys","你突然發現，這句話會傳遍整個親戚群組。"]]}},
+ "1|笑笑，不說話":{b:{eff:{mom:0,self:-2},set:"silent_mom",reply:[["阿姨","哇，加油！考上請客喔"],["sys","回家路上，媽媽小聲說：「你剛剛怎麼不說話？我還以為你會說別的。」"]]}},
+ "1|「我還在想啦，也有考慮設計」":{b:{eff:{mom:1,self:1},reply:[["阿姨","設計？那個好找工作嗎"],["sys","回家後，媽媽說：「你剛剛那樣講，我其實比較好接話。」"]]}},
+ "2|「檔案先不傳，但我可以跟你聊我是怎麼寫的」":{b:{eff:{an:-1,self:1},reply:[["小安","我已經寫完了啦"],["小安","只是想看看我的會不會很差"]]}},
+ "2|「好，傳給你」":{b:{eff:{an:1},set:"lent_ok",reply:[["sys","你傳了檔案。"],["小安","……你的寫得好好，我的好像很普通"]]}},
+ "2|「我寫得很爛啦，你看了會更亂」":{b:{eff:{an:-1,self:-1},reply:[["小安","你都說你的很爛了，那我的怎麼辦"]]}},
+ "2|「好啦，給你」":{b:{eff:{an:1,self:-1},set:"lent_ok",reply:[["sys","後來你發現，他只改了自己的開頭，其他都沒動。"]]}},
+ "3|在群組說：「昨天是我太兇了，阿哲回來吧」":{b:{eff:{zhe:-1,zhen:-1},reply:[["sys","阿哲私訊你："],["阿哲","可以不要在群組講我嗎"]]}},
+ "3|「可是你那時候真的很吵啊」":{b:{eff:{zhe:-3,self:-1},reply:[["阿哲","我那時候在跟我媽傳訊息"],["阿哲","我爸又在家裡摔東西"]]}},
+ "3|「好啦，對不起，可以了吧」":{b:{eff:{zhe:-2},reply:[["阿哲","算了"],["阿哲","你根本不知道我那天發生什麼事"]]}},
+ "4|貼自己的時數：「8 小時」":{b:{eff:{zhen:1,self:-1},reply:[["宛臻","你好認真喔"],["sys","十分鐘後，宛臻又貼了一張 12 小時的截圖。"]]}},
+ "4|「我知道妳不是故意的。但時數真的讓有些人很焦慮」":{b:{eff:{zhen:2,self:1},reply:[["宛臻","……"],["宛臻","其實那些時數有一半是假的。我開著計時器，一直在發呆"]]}},
+ "4|「沒有啦，是我自己太敏感」":{b:{eff:{zhen:0,self:-2},reply:[["宛臻","對啊哈哈，大家壓力都大"],["sys","那天晚上，她又貼了 12 小時。"]]}},
+ "4|「妳每次都在問別人考幾分，大家真的會累」":{b:{eff:{zhen:-3,self:1},reply:[["宛臻","好，我知道了"],["sys","她退出了讀書會群組，隔天也沒來學校。"]]}},
+ "5|「隨便妳」":{b:{eff:{mom:-2,self:-2},reply:[["媽媽","……我以為你會跟我吵"],["媽媽","我上週自己去聽了設計系的說明會"]]}},
+ "5|「我想把設計系排進去，前兩個」":{b:{eff:{mom:1,self:1},reply:[["媽媽","好"],["媽媽","那你說服我，為什麼是這兩間"]]}},
+ "5|「好啦，那就照妳排的」":{b:{eff:{mom:-1,self:-2},reply:[["媽媽","你真的不爭取一下嗎？"],["sys","她聽起來很失望，但不是你以為的那種失望。"]]}},
+ "6|「還沒放榜，不一定啦」":{b:{eff:{zhe:0},reply:[["阿哲","其實我知道會上哪裡"],["阿哲","只是那裡，我爸看不起"]]}},
+ "6|「還有指考跟其他管道，我們明天一起查？」":{b:{eff:{zhe:1},reply:[["阿哲","其實我有機會上一間科大的遊戲設計"],["阿哲","只是我爸覺得那不算"]]}},
+ "6|「你爸應該只是氣話吧」":{b:{eff:{zhe:-2},reply:[["阿哲","他已經跟所有親戚說我考爛了"]]}},
+ "7|「我也是。我們每週分享一件新學校的事，好不好？」":{b:{eff:{an:1,self:1},reply:[["小安","……我可能沒有新學校可以分享"],["sys","他終於說出口：他沒上，要重考。"]]}},
+ "7|「你可以先參加系上的迎新，我也會去」":{b:{eff:{an:-1},reply:[["小安","嗯……"],["sys","他沒說的是，他根本沒有迎新可以去。"]]}},
+ "7|「嗯，大概吧」":{b:{eff:{an:-3,self:-1},reply:[["小安","喔"],["sys","他本來想今晚跟你說實話的。"]]}}
+};
+const tr=i=>S.tr[i];
+
+/* ═════ v3：隨機真相、查線索、自己寫、三個模組 ═════ */
+const AUD=typeof AUDIENCE!=="undefined"?AUDIENCE:"高中生";
+let SAMPLE=null;
+(async()=>{try{if(window.claude&&claude.use){SAMPLE=await claude.use("sample");if(typeof chatHome==="function"&&document.getElementById("chathome"))chatHome();}}catch(e){SAMPLE=null;}})();
+function parseJ(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<0)throw new Error("bad");return JSON.parse(t.slice(a,b+1));}
+function resetV3(){reset();S.tr=EVENTS.map((e,i)=>TRUTHS[i]?(Math.random()<.5?"a":"b"):null);S.det={ok:0,n:0,clues:0};S.own=[];}
+function resolveOpt(o){
+  const t=val(o.t), r={...o,t}; const f=FX[S.i+"|"+t]||FX[t], id=S.tr[S.i];
+  if(f&&id&&f[id]){const b=f[id];if(b.eff)r.eff=b.eff;if(b.reply)r.reply=b.reply;if("set" in b)r.set=b.set;}
+  return r;
+}
+function intro(){
+  resetV3();
+  phone.innerHTML=`<div class="intro">
+    <h1>${esc(TITLE_TXT)}</h1>
+    ${INTRO_HTML}
+    <p><b>這一版有三個新東西：</b></p>
+    <ul class="list"><li><span>隨機真相</span>每件事背後藏著兩種可能，開局時隨機抽一種。同一句話，碰到不同的真相，結果會不一樣。</li>
+    <li><span>查線索</span>回應之前，可以先翻兩條線索，推理對方到底發生什麼事。每件事最後要猜真相。</li>
+    <li><span>自己寫</span>不想用選項時，可以自己打一句話回。</li></ul>
+    <div class="cast">${CAST.map(c=>{const k=NAMEKEY[c[0]]||"self";return `<div>${avatar(k,"neutral",44)}${k==="self"?"":avatar(k,"neutral",30,true)}<span><b>${c[0]}</b>　${c[1]}</span></div>`;}).join("")}
+    <p style="font-size:.85rem">聊天時，大家都只會是右邊那樣的剪影：認得出是誰，但看不到表情。切到對方的手機時，才看得到他真正的表情。</p></div>
+    <div class="row"><button class="btn" id="go">開始</button></div>
+  </div>${helpHTML()}`;
+  document.getElementById("go").onclick=play;
+}
+async function play(){
+  if(S.i>=EVENTS.length)return repair();
+  const ev=EVENTS[S.i];
+  S.pend={};
+  phone.innerHTML=statusHTML(ev)+`<div class="app"><span>${esc(ev.app)}</span><span>${esc(ev.title)}</span></div><div class="thread" id="th" aria-live="polite"></div><div class="dock" id="dock"></div>`;
+  window.scrollTo(0,0);
+  const th=document.getElementById("th");
+  if(ev.scene)th.insertAdjacentHTML("beforeend",`<div aria-hidden="true">${SCENES[ev.scene]}</div>`);
+  const lates=ev.late?ev.late(S):[];
+  for(const l of lates){
+    await wait(400);
+    th.insertAdjacentHTML("beforeend",`<div class="latecard"><span class="h">延遲後果・${esc(l.from)}</span>${esc(l.text)}</div>`);
+    addEff(l.eff); S.lates.push([l.from,l.text]);
+  }
+  for(const m of val(ev.setup)){await wait(500);th.insertAdjacentHTML("beforeend",msgHTML(m));}
+  if(TRUTHS[S.i])clues(ev);else round(ev,0);
+}
+function dockShow(dock){if(EMBED)dock.scrollIntoView({block:"end",behavior:reduce?"auto":"smooth"});else window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduce?"auto":"smooth"});}
+function clues(ev){
+  const T=TRUTHS[S.i], id=S.tr[S.i], th=document.getElementById("th"), dock=document.getElementById("dock");
+  let used=0; const MAX=2;
+  const order=shuffle(T.clues.map((c,i)=>i));
+  const draw=()=>{
+    dock.innerHTML=`<span class="hint">🔍 回應之前，要不要先查線索？最多看 ${MAX} 條（還可以看 ${MAX-used} 條）。線索有真有假，不一定都有用。</span>`+
+      order.map(i=>`<button class="choice clue" data-i="${i}" ${T.clues[i].seen||used>=MAX?"disabled":""}>🔍 ${esc(T.clues[i].k)}${T.clues[i].seen?"（看過了）":""}</button>`).join("")+
+      `<button class="btn ${used?"":"ghost"}" id="goR">${used?"開始回應":"不查了，直接回應"}</button>`;
+    dock.querySelectorAll(".clue").forEach(b=>b.onclick=()=>{
+      const c=T.clues[+b.dataset.i]; c.seen=true; used++; S.det.clues++;
+      th.insertAdjacentHTML("beforeend",`<div class="cluecard"><span class="h">線索・${esc(c.k)}</span>${esc(c[id])}</div>`);
+      draw(); dockShow(dock);
+    });
+    document.getElementById("goR").onclick=()=>{T.clues.forEach(c=>delete c.seen);round(ev,0);};
+  };
+  draw(); dockShow(dock);
+}
+function round(ev,r){
+  const R=ev.rounds[r], th=document.getElementById("th"), dock=document.getElementById("dock");
+  const p=val(R.prompt);
+  if(p)th.insertAdjacentHTML("beforeend",`<div class="sys">${esc(p)}</div>`);
+  const opts=shuffle(val(R.options)).map(resolveOpt);
+  dock.innerHTML=`<span class="hint">第 ${r+1} / ${ev.rounds.length} 回合・你會怎麼做？</span>`+opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o.t)}</button>`).join("")+
+    `<button class="btn ghost" id="own">✏️ 都不想選，我自己寫</button>`;
+  dock.querySelectorAll(".choice").forEach(b=>b.onclick=()=>pick(ev,r,opts[+b.dataset.i]));
+  document.getElementById("own").onclick=()=>ownInput(ev,r,opts);
+  dockShow(dock);
+}
+function showChoice(o){
+  const th=document.getElementById("th");
+  const isAction=!o.t.startsWith("「");
+  th.insertAdjacentHTML("beforeend",isAction?`<div class="sys">你選擇：${esc(o.t)}</div>`:msgHTML(["我",o.t.replace(/^「|」$/g,"")]));
+}
+async function pick(ev,r,o){
+  document.getElementById("dock").innerHTML="";
+  showChoice(o);
+  await after(ev,r,o,val(o.reply));
+}
+function ownInput(ev,r,opts){
+  const dock=document.getElementById("dock");
+  dock.innerHTML=`<span class="hint">寫你會傳的話，或你會做的事。${SAMPLE?"對方會照你寫的反應。":"送出後，你要自己判斷它最接近哪一種做法。"}</span>
+    <div class="inrow"><textarea id="tx" rows="2" maxlength="200" placeholder="例如：我想先問清楚……" aria-label="自己寫的回應"></textarea></div>
+    <div class="row"><button class="btn" id="snd">送出</button><button class="btn ghost" id="bk">回到選項</button></div>`;
+  const tx=document.getElementById("tx"); tx.focus();
+  document.getElementById("bk").onclick=()=>{dock.innerHTML=`<span class="hint">第 ${r+1} / ${ev.rounds.length} 回合・你會怎麼做？</span>`+opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o.t)}</button>`).join("")+`<button class="btn ghost" id="own">✏️ 都不想選，我自己寫</button>`;
+    dock.querySelectorAll(".choice").forEach(b=>b.onclick=()=>pick(ev,r,opts[+b.dataset.i]));document.getElementById("own").onclick=()=>ownInput(ev,r,opts);};
+  document.getElementById("snd").onclick=async()=>{
+    const v=tx.value.trim(); if(!v)return;
+    dock.innerHTML="";
+    const th=document.getElementById("th");
+    th.insertAdjacentHTML("beforeend",msgHTML(["我",v]));
+    if(SAMPLE){
+      th.insertAdjacentHTML("beforeend",`<div class="sys" id="typing">對方正在看你的訊息…</div>`);
+      try{
+        const j=await aiJudge(ev,r,opts,v);
+        document.getElementById("typing")?.remove();
+        const o=opts[j.pick]; S.own.push([ev.title,v,o.t]);
+        const lines=j.reply.map(x=>[x.who,x.text]);
+        lines.push(["sys","（關係值照最接近的做法計算：「"+o.t.replace(/^「|」$/g,"")+"」）"]);
+        return after(ev,r,o,lines);
+      }catch(e){document.getElementById("typing")?.remove();th.insertAdjacentHTML("beforeend",`<div class="sys">${e&&e.code==="rate_limited"?"現在太多人在用，":""}AI 暫時沒有回應，換你自己判斷。</div>`);}
+    }
+    selfClassify(ev,r,opts,v);
+  };
+}
+function selfClassify(ev,r,opts,v){
+  const dock=document.getElementById("dock");
+  dock.innerHTML=`<span class="hint">當分析者：你這句話，對別人的影響最接近哪一個？（關係值會照你選的算）</span>`+opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o.t)}</button>`).join("");
+  dock.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.i]; dock.innerHTML=""; S.own.push([ev.title,v,o.t]);
+    document.getElementById("th").insertAdjacentHTML("beforeend",`<div class="sys">（接下來的反應，照最接近的做法演出）</div>`);
+    after(ev,r,o,val(o.reply));
+  });
+  dockShow(dock);
+}
+async function aiJudge(ev,r,opts,v){
+  const th=document.getElementById("th");
+  const ctx=th.innerText.replace(/\n{2,}/g,"\n").slice(-1400);
+  const names=[...new Set([].concat(val(ev.setup),...opts.map(o=>val(o.reply))).map(m=>m[0]).filter(n=>n!=="sys"&&n!=="我"))];
+  if(!names.length)names.push(PEOPLE[ev.pk]||"對方");
+  const T=TRUTHS[S.i], pv=T?(T[S.tr[S.i]].pov||val(ev.pov)):val(ev.pov);
+  const prompt=`你在一個給${AUD}的人際練習遊戲裡，負責演出其他角色。全程使用台灣繁體中文。
+情境：「${ev.title}」（${ev.app}）。
+畫面上目前的對話（最後一段）：
+${ctx}
+
+這一回合，玩家自己寫了：「${v}」
+遊戲原本的三個做法：
+${opts.map((o,i)=>`${i}. ${o.t}`).join("\n")}
+隱藏設定（絕對不要直接說出來，只讓它影響角色的反應）：${pv.text}
+
+請做兩件事：
+1. 判斷玩家這句話的意思，以及它對別人的影響，最接近哪一個做法（0、1 或 2）。
+2. 寫出接下來的反應，1～3 則。像真的${AUD}傳訊息：口語、短句。who 只能是：${names.join("、")}，或 "sys"（旁白，一句話描述發生了什麼）。不要說教、不要評分、不要替玩家說話。如果玩家的話很傷人或不安全，角色要有真實的反應（受傷、拉開距離）。
+只輸出 JSON：{"pick":0,"reply":[{"who":"名字","text":"內容"}]}`;
+  const res=await SAMPLE(prompt,{cache:false,modelTier:"quick"});
+  const j=parseJ(res.text);
+  let p=parseInt(j.pick); if(!(p>=0&&p<opts.length))p=0;
+  const ok=new Set([...names,"sys"]);
+  const reply=(Array.isArray(j.reply)?j.reply:[]).filter(x=>x&&x.text&&ok.has(x.who)).slice(0,3).map(x=>({who:x.who,text:String(x.text).slice(0,120)}));
+  if(!reply.length)throw new Error("empty");
+  return {pick:p,reply};
+}
+async function after(ev,r,o,lines){
+  const th=document.getElementById("th"), dock=document.getElementById("dock");
+  addEff(o.eff); if(o.set)S.f.add(o.set);
+  for(const m of lines){await wait(650);th.insertAdjacentHTML("beforeend",msgHTML(m));th.lastElementChild.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});}
+  await wait(400);
+  if(r+1<ev.rounds.length)return round(ev,r+1);
+  if(TRUTHS[S.i])return guess(ev);
+  showPov(ev,val(ev.pov));
+}
+function guess(ev){
+  const T=TRUTHS[S.i], id=S.tr[S.i], dock=document.getElementById("dock"), th=document.getElementById("th");
+  const ids=shuffle(["a","b"]);
+  dock.innerHTML=`<span class="hint">🔍 推理時間：你覺得這件事背後，真正的狀況是哪一個？</span>`+ids.map(k=>`<button class="choice" data-k="${k}">${esc(T[k].name)}</button>`).join("");
+  dock.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.k===id; S.det.n++; if(ok)S.det.ok++;
+    dock.innerHTML="";
+    th.insertAdjacentHTML("beforeend",`<div class="cluecard ${ok?"ok":"no"}"><span class="h">${ok?"推理正確":"推理錯了"}</span>這一局的真相：${esc(T[id].name)}。<br><small>再玩一次，可能會遇到另一種：${esc(T[id==="a"?"b":"a"].name)}。</small></div>`);
+    showPov(ev,T[id].pov||val(ev.pov));
+  });
+  dockShow(dock);
+}
+function showPov(ev,pov){
+  const th=document.getElementById("th"), dock=document.getElementById("dock");
+  dock.innerHTML=`<button class="btn" id="pv">切到${esc(pov.who)}的手機</button>`;
+  dockShow(dock);
+  document.getElementById("pv").onclick=async()=>{
+    dock.innerHTML="";
+    const md=moodOf(S.pend[ev.pk]||0);
+    th.insertAdjacentHTML("beforeend",`<div class="povcard"><span class="h">換位視角・${esc(pov.who)}那邊</span><div class="face">${avatar(ev.pk,md,56)}<small>${PEOPLE[ev.pk]||pov.who}這件事結束時的心情：${MOODWORD[md]}</small></div>${esc(pov.text)}</div>`);
+    await wait(500);
+    const chips=[];
+    for(const k of Object.keys(PEOPLE)){const d=S.pend[k];if(d){S.m[k]=clamp(S.m[k]+d);chips.push(`<span class="chip ${d>0?'up':'down'}">${PEOPLE[k]} ${d>0?'+':''}${d}</span>`);}}
+    refreshStatus(ev);
+    th.insertAdjacentHTML("beforeend",`<div class="rulecard"><span class="h">這件事對關係的影響</span><div class="deltas">${chips.length?chips.join(""):'<span class="chip">沒有明顯變化</span>'}</div><span class="h">這題沒有標準答案，但有一個原則</span>${esc(ev.rule)}</div>`);
+    th.lastElementChild.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
+    S.povs.push([ev.title+"・"+pov.who,pov.text]); S.rules.push([ev.title,ev.rule]);
+    const last=S.i===EVENTS.length-1, next=EVENTS[S.i+1];
+    dock.innerHTML=`<button class="btn" id="nx">${last?NEXT_REPAIR:NEXT_LABEL(ev,next)}</button>`;
+    dockShow(dock);
+    document.getElementById("nx").onclick=()=>{S.i++;play();};
+  };
+}
+const _ending=ending;
+ending=function(){
+  _ending();
+  const box=phone.querySelector(".intro"); if(!box)return;
+  const det=S.det&&S.det.n?`<div><strong>偵探紀錄</strong><p style="margin:4px 0 0">猜對 ${S.det.ok} / ${S.det.n} 件事的真相，一共查了 ${S.det.clues} 條線索。${S.det.ok===S.det.n?"每一件都推對了。":"猜錯的那幾件，再玩一次會遇到另一種真相。"}</p></div>`:"";
+  const own=S.own&&S.own.length?`<div><strong>你自己寫的話</strong><ul class="list">${S.own.map(o=>`<li><span>${esc(o[0])}</span>${esc(o[1])}<br><small style="color:var(--muted)">最接近：${esc(o[2])}</small></li>`).join("")}</ul></div>`:"";
+  const anchor=box.querySelector("p:nth-of-type(2)")||box.firstElementChild;
+  anchor.insertAdjacentHTML("afterend",det+own);
+};
+
+/* ───── 私訊練習（高三） ───── */
+const CHAT_AUD="高中生", CHAT_PLACE="同校";
+const CHAT_SCENES=[
+{ who:"宛臻", title:"她跟你借筆記",
+  states:{a:"那堂課真的請假，漏抄了",b:"其實有抄，想看你讀到哪裡"},
+  card:{rel:"讀書會成員，同班",before:"今天化學課老師講了一整章重點。",know:"宛臻常在群組貼讀書時數，很愛問別人考幾分。",now:"晚上 9 點，她私訊你。",next:"下週二化學小考。",goal:"幫忙，但不被捲進比較"},
+  first:"欸～可以借我今天化學的筆記嗎 🙏",
+  rounds:[
+   {options:[
+     {t:"可以啊，我拍給妳",q:"good",reply:"謝謝你～你人最好了 🥹",inner:"太好了，補起來了。",tip:"能幫的就直接幫，簡單又不尷尬。",
+      fx:{b:{q:"mid",reply:"哇你抄好多喔，你化學讀到第幾章了？",inner:"他比我多抄了半頁……",tip:"她其實有抄，要的是比較。你幫了忙，但下一句就要準備接住「讀到哪」的問題。"}}},
+     {t:"妳今天沒來嗎？",q:"mid",reply:"對啊，我去看醫生",inner:"幹嘛先問這個。",tip:"想先確認狀況可以理解，但聽起來有點像在審問。",
+      fx:{b:{q:"good",reply:"有啦……我只是想對一下有沒有漏",inner:"被看出來了。",tip:"一個簡單的問題，讓她說出真正的原因。對方說的理由跟實際不合時，可以輕輕問一句。"}}},
+     {t:"我字很醜耶，妳看得懂嗎",q:"mid",reply:"沒關係啦～",inner:"借就借，幹嘛那麼多話。",tip:"自謙沒錯，只是多了一個來回，對方要先安慰你。"}
+   ]},
+   {prompt:"欸你覺得下週小考會考很難嗎？你準備多久了？",options:[
+     {t:"我還沒開始耶，這週末才要讀",q:"good",reply:"真的假的，那你很冷靜欸",inner:"好險不是只有我還沒讀。",tip:"說實話，也不跟她比，對話就不會變成競賽。",
+      fx:{b:{q:"mid",reply:"喔……我已經讀兩輪了",inner:"還好我比他多。",tip:"你沒比，她自己比了。這不是你的問題，下一句可以不接她的時數。"}}},
+     {t:"我讀了大概三小時",q:"mid",reply:"喔～我讀了五小時了 😅",inner:"嗯，我比較多。",tip:"一報數字，就很容易變成比較，不管你多還是少。"},
+     {t:"不知道耶，妳呢？",q:"mid",reply:"我讀了五小時，可是還是好怕",inner:"他都不說自己的。",tip:"把問題丟回去很安全，但對方可能會覺得你在保留。",
+      fx:{b:{q:"good",reply:"我……讀了很多，可是都記不起來",inner:"好像可以跟他說實話。",tip:"她其實很慌。你沒報數字，讓她不用繼續比，才說出真心話。"}}}
+   ]},
+   {prompt:"好啦謝謝你，我要繼續讀了 💪",options:[
+     {t:"好，也記得休息一下喔",q:"good",reply:"嗯嗯 你也是 🫶",inner:"他有關心我。",tip:"結尾簡單一句關心，就很夠。"},
+     {t:"讀那麼多幹嘛啦，妳已經很強了",q:"mid",reply:"沒有啦我很爛",inner:"他不懂。",tip:"想安慰她，但「讀那麼多幹嘛」可能讓很焦慮的人更焦慮。"},
+     {t:"（按一個愛心，不回）",q:"mid",reply:"",inner:"嗯，好。",tip:"可以，但對方說了一段話，只按愛心有時候會讓人覺得被打發。"}
+   ]}
+  ]},
+{ who:"媽媽", title:"媽媽轉傳一篇文章",
+  states:{a:"擔心你讀設計以後找不到工作",b:"想多了解設計系，只是沒看清楚標題"},
+  card:{rel:"家人",before:"上週你第一次跟媽媽說，你想讀設計系。",know:"媽媽常在家族群組轉傳文章。",now:"下午 3 點，你在學校。媽媽私訊你一篇文章。",next:"晚上回家會見到她。",goal:"說出自己的想法，不吵起來"},
+  first:"（轉傳文章）〈設計系畢業生，三成學非所用〉\n你看一下",
+  rounds:[
+   {options:[
+     {t:"我晚上回家看完再跟妳聊",q:"good",reply:"好",inner:"他沒有生氣。",tip:"不在訊息裡吵，把重要的事留到可以面對面說的時候。"},
+     {t:"妳又來了",q:"bad",reply:"我只是轉給你看而已",inner:"我又說錯什麼了？",tip:"一句「又來了」，會讓對方先防衛，後面就很難談。",
+      fx:{b:{reply:"我是想多了解一點……",inner:"他是不是以為我在反對他。",tip:"她這次其實是在試著了解你想讀的東西。先看完再回，就不會誤會。"}}},
+     {t:"三成學非所用，那七成就是學以致用啊",q:"mid",reply:"你很會講欸",inner:"他又在跟我辯。",tip:"道理沒錯，但在訊息裡辯，常常變成誰輸誰贏。",
+      fx:{b:{q:"good",reply:"哈哈對欸，我沒想到",inner:"他講得有道理，我好像只看了標題。",tip:"她這次沒有要反對，只是看了標題就轉。輕鬆的一句話剛好化解。"}}}
+   ]},
+   {prompt:"（晚上回家）媽媽：「那篇你看了嗎？我是擔心你以後辛苦。」",options:[
+     {t:"「我知道妳是擔心我。我也查了一些設計系學長姐的出路，我給妳看」",q:"good",reply:"好，你給我看",inner:"他有認真想過。",tip:"先說出她的擔心，再拿資料回應，比直接反駁有用。",
+      fx:{b:{reply:"好啊，其實我也有在查",inner:"我們想的方向一樣。",tip:"她其實已經在了解了。一起看資料，就變成同一國。"}}},
+     {t:"「我又不是小孩，我自己知道」",q:"bad",reply:"我知道你不是小孩",inner:"他根本不想跟我說。",tip:"想被當大人看很正常，但這句話會把對話關起來。"},
+     {t:"「我不想再談這個了」",q:"mid",reply:"那你什麼時候想談？",inner:"時間不多了啊。",tip:"需要休息可以說，但最好給一個時間：「週末再談好嗎？」"}
+   ]},
+   {prompt:"媽媽：「好吧，那你下次說明會帶我一起去。」",options:[
+     {t:"「好，我查好時間跟妳說」",q:"good",reply:"嗯，我請假",inner:"他願意讓我一起看。",tip:"讓家人一起參與，比一直說服有用。"},
+     {t:"「妳去幹嘛啦，很尷尬」",q:"bad",reply:"……好吧",inner:"我只是想多了解你。",tip:"她踏出了一步，被推回去會很難再開口。"},
+     {t:"「妳要去的話，不要在現場一直問學費喔」",q:"mid",reply:"哈哈好啦",inner:"他好擔心我丟臉。",tip:"先講好期待是好的，但說法可以溫和一點。"}
+   ]}
+  ]},
+{ who:"阿哲", title:"他說今天不去讀書會了",
+  states:{a:"真的很累，想早點睡",b:"覺得自己拖累大家，想慢慢退出"},
+  card:{rel:"讀書會的同伴，高二開始變熟",before:"上週讀書會，大家在比模擬考分數，阿哲最低。",know:"他最近成績一直掉，不太說家裡的事。",now:"晚上 6 點，讀書會 7 點開始。阿哲私訊你。",next:"學測剩 40 天。",goal:"關心他，但不逼他"},
+  first:"今天我不去了\n你們讀就好",
+  rounds:[
+   {options:[
+     {t:"好，你還好嗎？",q:"good",reply:"還好，就有點累",inner:"他有問。",tip:"接受他的決定，再問一句，就是給他開口的空間。",
+      fx:{b:{reply:"還好啦。反正我去了也只是拖累你們",inner:"說出來了。",tip:"「拖累」是很重的一句話。他這次願意說，是因為你先接受了他不來。"}}},
+     {t:"又不去？學測剩 40 天欸",q:"bad",reply:"我知道",inner:"不用你提醒。",tip:"提醒時間，對已經很焦慮的人只會更有壓力。"},
+     {t:"沒差啦，你不在我們也比較安靜 😂",q:"bad",reply:"嗯，說得也是",inner:"果然大家都覺得我很吵。",tip:"想開玩笑讓氣氛輕鬆，但他現在很可能聽成真話。",
+      fx:{a:{q:"mid",reply:"哈哈閉嘴",inner:"還好，他是在鬧我。",tip:"他今天只是累，接得住這個玩笑。但在對方低落的時候，玩笑很冒險。"}}}
+   ]},
+   {prompt:"我在想，我是不是不要再參加讀書會了",options:[
+     {t:"你會這樣想，是不是上週比分數讓你不舒服？",q:"good",reply:"……有一點",inner:"他有注意到。",tip:"說出你看到的具體事情，他比較好接下去。",
+      fx:{a:{q:"mid",reply:"沒有啦，是我最近真的太累",inner:"他想太多了。",tip:"猜錯也沒關係，他會告訴你。只是不用一直追問。"}}},
+     {t:"不要啦，你走了我會很無聊",q:"mid",reply:"哈哈",inner:"他是為了自己好玩。",tip:"想留住他，但理由變成了「你」。可以說他在讀書會的價值。"},
+     {t:"你覺得怎樣比較好就怎樣",q:"mid",reply:"好",inner:"……他也沒有很在乎。",tip:"尊重他的決定沒錯，但他可能在等有人說「我希望你在」。",
+      fx:{a:{q:"good",reply:"嗯，我休息幾天再看看",inner:"沒有壓力，很好。",tip:"他這次真的只是累，給他空間剛好。"}}}
+   ]},
+   {prompt:"謝啦。我先休息幾天",options:[
+     {t:"好。週末我想讀數學，要不要我們兩個在圖書館讀？",q:"good",reply:"好啊，兩個人比較不緊張",inner:"不用面對大家。",tip:"給一個比較小、比較不緊張的選擇。"},
+     {t:"好好休息，加油",q:"mid",reply:"嗯",inner:"……加油。",tip:"沒有錯，但「加油」對很累的人，有時候像一個任務。"},
+     {t:"要不要找輔導老師聊聊？",q:"mid",reply:"不用啦，沒那麼嚴重",inner:"我只是不想去讀書會而已。",tip:"如果他一直很低落，找大人是對的；但他剛說完，先陪他，再慢慢提。",
+      fx:{b:{q:"good",reply:"……也許吧。你可以陪我去嗎？",inner:"一個人去好可怕。",tip:"他這次真的很低落。願意陪他去，比只是建議有用。"}}}
+   ]}
+  ]},
+{ who:"小安", title:"畢旅要不要同房",
+  states:{a:"單純想跟你住",b:"他原本那組把他踢出來了"},
+  card:{rel:"高一最好的朋友，現在不同班",before:"畢旅要分房，四個人一間。你已經跟班上三個人說好了。",know:"小安在他們班比較安靜。",now:"晚上 10 點，小安私訊你。",next:"分房名單明天中午要交。",goal:"說實話，也照顧到小安"},
+  first:"欸畢旅你有房間了嗎",
+  rounds:[
+   {options:[
+     {t:"有了，我跟班上三個人一間。怎麼了？",q:"good",reply:"喔……沒事啦，問問",inner:"果然已經有了。",tip:"說實話，再問一句「怎麼了」，他才有機會說下去。",
+      fx:{b:{reply:"我原本那組……說人滿了",inner:"好丟臉，但只能跟他說。",tip:"你問了「怎麼了」，他才說出真正的原因。"}}},
+     {t:"還沒耶，你要一起嗎？",q:"bad",reply:"好啊！太好了",inner:"還好有他。",tip:"你其實已經答應別人了。現在說「還沒」，明天就要選一邊失望。"},
+     {t:"幹嘛，你沒房間喔 😂",q:"mid",reply:"哈哈對啊",inner:"被說中了，好難堪。",tip:"想輕鬆一點，但如果他真的被排擠，這句會很刺。",
+      fx:{a:{q:"good",reply:"不是啦，我想跟你住啊 😂",inner:"他在鬧我。",tip:"他今天只是想跟你住，玩笑剛好。但你不知道的時候，這種玩笑有風險。"}}}
+   ]},
+   {prompt:"可以跟你們住嗎？我打地鋪也行",options:[
+     {t:"我先問問我室友，明天早上跟你說",q:"good",reply:"好，謝謝",inner:"他有認真幫我想。",tip:"不馬上答應，也不馬上拒絕，給一個時間。"},
+     {t:"房間只能四個人啦，抱歉",q:"mid",reply:"喔，好",inner:"我果然是多出來的。",tip:"說的是事實，但可以再補一句你能做的事。",
+      fx:{a:{q:"good",reply:"沒關係啦，那我們晚上一起去夜市",inner:"還是可以一起玩。",tip:"他今天只是想跟你住，說清楚就好，他會自己找別的方式。"}}},
+     {t:"好啊，我跟他們說就好",q:"mid",reply:"真的嗎！",inner:"太好了。",tip:"想幫他，但你還沒問室友，就先答應了。如果他們不同意，小安會更受傷。"}
+   ]},
+   {prompt:"（隔天）室友說人數真的不能多。小安問：「怎樣？」",options:[
+     {t:"「不能多一個人，抱歉。我陪你去問老師，看有沒有別的組缺人」",q:"good",reply:"好……謝謝你陪我",inner:"至少不是自己去。",tip:"做不到的事說清楚，再陪他找別的路。"},
+     {t:"「他們說不行，你再問問別人吧」",q:"mid",reply:"喔",inner:"又剩我一個。",tip:"事實說了，但他現在可能最不想一個人去問。"},
+     {t:"「那我跟你另外找一間好了」",q:"mid",reply:"真的嗎？可是你室友……",inner:"他為了我，放棄他們？",tip:"很講義氣，但你也讓三個室友失望了。每個選擇都有代價。",
+      fx:{b:{q:"good",reply:"……你真的要這樣？謝謝你",inner:"有人選了我。",tip:"對被排擠的人來說，這是很大的事。但也要記得跟原本的室友好好說。"}}}
+   ]}
+  ]}
+];
+const CHAT_CHARS=[
+ {name:"宛臻",desc:"讀書會成員，成績很好，很愛問別人讀了多久、考幾分。",style:"成績很好，很焦慮，很愛問對方讀了多久、考幾分，然後說出自己的數字。用很多「～」「😅」「🙏」。被稱讚時會說「沒有啦我很爛」。如果對方很有耐心、不跟她比，她會慢慢承認自己很怕。",like:"她喜歡整理很漂亮的筆記"},
+ {name:"阿哲",desc:"讀書會的同伴，最近成績一直掉，話變少了。",style:"以前很愛鬧，最近話變少，回得短，常回「嗯」「還好」。不太說家裡的事。被追問或被說教時會更縮；被輕鬆、不帶壓力地陪著，才會說真話。喜歡打電動。",like:"他最近在玩一款獨立遊戲"},
+ {name:"小安",desc:"高一最好的朋友，現在不同班，話比較少。",style:"話少，回得短，跟對方很熟但分班後有點距離。被問到近況時會先說「還好」，對方很有耐心地問，才會慢慢說真心話。喜歡棒球。",like:"他最喜歡的棒球隊最近連勝"}
+];
+const CHAT_MOODS=["心情普通","心情很好，模擬考考得不錯","有點累，昨晚讀到很晚","正在趕備審資料，很焦慮","剛跟家人吵架，心情悶悶的"];
+const CHAT_AI=[
+ {name:"讀書會：第一次私訊",herFirst:true,start:20*60+15,
+  card:c=>({rel:"同校，讀書會見過幾次",now:`讀書會要分配每個人負責整理的科目，${c.name}先傳訊息給你。`,next:"下週讀書會要交第一份整理。",info:"科目有：數學、英文、物理、歷史。",goal:"打招呼、討論分工"}),
+  ai:c=>"兩人同校，在讀書會見過幾次但不熟。讀書會要分配每個人整理一科的重點，科目有數學、英文、物理、歷史，下週交第一份。角色先傳第一則訊息，提到分工。"},
+ {name:"他私訊問備審格式",herFirst:true,start:17*60+40,
+  card:c=>({rel:"同校同學",now:`輔導室講備審格式講得很快，${c.name}私訊你。`,next:"備審資料週五晚上 12 點前要上傳。",info:"你有聽清楚：檔案要存成 PDF，一個檔案不能超過 5MB，檔名用學號。",goal:"幫忙解答，再自然地多聊一兩句"}),
+  ai:c=>"兩人同校。輔導室講備審格式講得很快，角色沒聽清楚，私訊對方問格式和截止時間。正確答案（角色不知道，對方知道）：PDF、每個檔案不超過 5MB、檔名用學號、週五晚上 12 點前。"},
+ {name:"模擬考後，換你先傳",herFirst:false,start:21*60+30,
+  card:c=>({rel:"今天第一次聊比較多",before:"今天模擬考結束，你們在走廊等家人時聊了幾句。",know:c.like+"。",now:`晚上回家後，你想傳訊息給${c.name}。`,goal:"打招呼，接續今天聊過的話題，不聊分數"}),
+  ai:c=>`兩人今天模擬考結束後在走廊聊了幾句，角色有提到：${c.like}。現在是晚上，對方先傳訊息給角色。角色對對方的印象還很淺。角色對考試結果有點在意。`},
+ {name:"回覆他的限動",herFirst:false,start:22*60+10,
+  card:c=>({rel:"同校，還算熟",know:c.like+"。",now:`${c.name}剛發了一則限動，跟「${c.like.replace(/^(她|他)/,"")}」有關。你想回覆這則限動。`,goal:"從限動開始一段輕鬆的聊天"}),
+  ai:c=>`兩人同校，還算熟，但很少私聊。角色剛發了一則限動，內容跟「${c.like}」有關。對方回覆了這則限動。`}
+];
+
+/* ───── 私訊練習的引擎 ───── */
+const chatv=document.getElementById("chatv");
+const CQ={good:"很好接",mid:"還可以",bad:"有點卡"};
+let CA=null;
+const RULES6=["有來有往：回應對方說的，再丟一個問題回去。","長度對等：對方傳一句，你也大約一兩句。","先問對方，再聊你：別一下就跳到你的興趣。","「還很爛」是謙虛：回「才不會」，不要同意。","「我先去洗澡」「先忙囉」通常是結束訊號：好好說再見。","沒回不等於討厭你：先去做自己的事，不要連傳。"];
+function chatHome(){
+  chatv.innerHTML=`<div class="intro" id="chathome">
+    <h1>私訊練習</h1>
+    <p>練習用手機私訊跟同學自然地聊天：有來有往、讀懂對方的訊號、尊重對方的節奏，還有：對方晚回時，不要慌。</p>
+    <p>每個人今天的狀態是隨機的。同一句話，對方心情好跟很累的時候，效果可能完全相反。聊完才揭曉。</p>
+    <button class="choice lvl" id="lv1"><b>初級・有選項</b><br><small>${CHAT_SCENES.length} 段對話，每次選一句。選完會看到對方的反應、心裡在想什麼，還有一個小技巧。</small></button>
+    <button class="choice lvl" id="lv2" ${SAMPLE?"":"disabled"}><b>中級・自己打字＋提示</b><br><small>跟 AI 扮演的同學自由聊天。對方會晚回、會連傳。每回合有 3 個建議回覆，教練也會給一句回饋。</small></button>
+    <button class="choice lvl" id="lv3" ${SAMPLE?"":"disabled"}><b>高階・完全自己來</b><br><small>沒有提示，訊號更模糊。聊完才看教練的完整回饋。</small></button>
+    ${SAMPLE?"":`<p style="font-size:.85rem">中級和高階需要在 claude.ai 的練習頁打開（登入後才能讓 AI 扮演同學）。這裡可以先玩初級。</p>`}
+    <div><strong>私訊的六條潛規則</strong><ul class="list">${RULES6.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+  </div>${helpHTML()}`;
+  document.getElementById("lv1").onclick=chatPick;
+  if(SAMPLE){document.getElementById("lv2").onclick=()=>aiSetup("mid");document.getElementById("lv3").onclick=()=>aiSetup("adv");}
+}
+function chatShell(name,sub){
+  chatv.innerHTML=`<div class="app"><span>私訊｜${esc(name)}</span><span id="clock">${esc(sub)}</span></div><div class="thread" id="cth" aria-live="polite"></div><div class="dock" id="cdock"></div>`;
+  window.scrollTo(0,0);
+}
+const cth=()=>document.getElementById("cth"), cdock=()=>document.getElementById("cdock");
+function cAdd(h){cth().insertAdjacentHTML("beforeend",h);const l=cth().lastElementChild;l&&l.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});}
+function cMsg(who,text){cAdd(msgHTML([who,text]));}
+function cDockShow(){const d=cdock();if(EMBED)d.scrollIntoView({block:"end",behavior:reduce?"auto":"smooth"});else window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduce?"auto":"smooth"});}
+function cardHTML(c){const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  return `<div class="scard"><b>情境卡</b><dl>${row("方式","手機私訊（不是當面說話）")}${row("你們的關係",c.rel)}${row("之前發生過",c.before)}${row("你知道的事",c.know)}${row("現在發生什麼",c.now)}${row("接下來",c.next)}${row("你手上的資訊",c.info)}${row("你的目標",c.goal)}</dl></div>`;}
+function cNext(label){return new Promise(res=>{cdock().innerHTML=`<button class="btn" id="cnx">${label}</button>`;cDockShow();document.getElementById("cnx").onclick=()=>{cdock().innerHTML="";res();};});}
+function chatPick(){
+  chatv.innerHTML=`<div class="intro"><h2>初級：選一段對話</h2>${CHAT_SCENES.map((s,i)=>`<button class="choice" data-i="${i}"><b>${esc(s.title)}</b><br><small>跟${esc(s.who)}</small></button>`).join("")}<div class="row"><button class="btn ghost" id="cbk">回私訊練習</button></div></div>`;
+  chatv.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>chatPlay(+b.dataset.i));
+  document.getElementById("cbk").onclick=chatHome;
+}
+async function chatPlay(i){
+  const s=CHAT_SCENES[i], st=Math.random()<.5?"a":"b", who=s.who;
+  const sc={good:0,mid:0,bad:0};
+  chatShell(who,"初級");
+  cAdd(cardHTML(s.card));
+  await cNext("開始");
+  if(s.setup)cAdd(`<div class="sys">${esc(s.setup)}</div>`);
+  if(s.first){await wait(400);s.first.split("\n").forEach(t=>cMsg(who,t));}
+  for(let r=0;r<s.rounds.length;r++){
+    const R=s.rounds[r];
+    if(r>0&&R.prompt){await wait(400);cMsg(who,R.prompt);}
+    const opts=shuffle(R.options.map(o=>({...o,...((o.fx&&o.fx[st])||{})})));
+    const o=await new Promise(res=>{
+      cdock().innerHTML=`<span class="hint">你要怎麼回？</span>`+opts.map((o,k)=>`<button class="choice" data-k="${k}">${esc(o.t)}</button>`).join("");
+      cdock().querySelectorAll(".choice").forEach(b=>b.onclick=()=>{cdock().innerHTML="";res(opts[+b.dataset.k]);});
+      cDockShow();
+    });
+    sc[o.q]++;
+    if(/^（/.test(o.t))cAdd(`<div class="sys">你：${esc(o.t)}</div>`);else cMsg("我",o.t);
+    if(o.jump){await wait(500);cAdd(`<div class="sys">（時間跳到 ${esc(o.jump)}）</div>`);}
+    if(o.reply){await wait(700); cMsg(who,o.reply);}
+    await wait(300);
+    cAdd(`<div class="inner">${esc(who)}心裡想：${esc(o.inner)}</div>`);
+    cAdd(`<div class="coach"><b>教練</b><span class="q ${o.q}">${CQ[o.q]}</span>　${esc(o.tip)}</div>`);
+    if(r<s.rounds.length-1)await cNext("繼續");
+  }
+  cAdd(`<div class="povcard"><span class="h">揭曉・${esc(who)}今天其實……</span>${esc(s.states[st])}。<small>再玩一次，${esc(who)}可能是另一種狀態：「${esc(s.states[st==="a"?"b":"a"])}」，同一句話的效果會不一樣。</small></div>`);
+  cAdd(`<div class="rulecard"><span class="h">這段對話</span>很好接 ${sc.good} 次・還可以 ${sc.mid} 次・有點卡 ${sc.bad} 次</div>`);
+  cdock().innerHTML=`<div class="row"><button class="btn" id="cag">再玩一次</button><button class="btn ghost" id="cot">換一段</button></div>`;cDockShow();
+  document.getElementById("cag").onclick=()=>chatPlay(i);
+  document.getElementById("cot").onclick=chatPick;
+}
+/* 中級／高階 */
+function aiSetup(level){
+  let ci=0;
+  const render=()=>{
+    chatv.innerHTML=`<div class="intro"><h2>${level==="mid"?"中級":"高階"}：選一位同學</h2>
+      ${CHAT_CHARS.map((c,i)=>`<button class="choice" data-c="${i}" aria-pressed="${i===ci}" style="${i===ci?'border-color:var(--accent);background:var(--accent-soft)':''}"><b>${esc(c.name)}</b><br><small>${esc(c.desc)}</small></button>`).join("")}
+      <h2>選一個情境</h2>
+      ${CHAT_AI.map((s,i)=>`<button class="choice" data-i="${i}"><b>${esc(s.name)}</b><br><small>${s.herFirst?"對方先傳":"你先傳"}</small></button>`).join("")}
+      <p style="font-size:.85rem">對方今天的心情是隨機的，聊完才揭曉。對話內容會送給 Claude 產生回覆。這是練習，對方不是真人。</p>
+      <div class="row"><button class="btn ghost" id="cbk">回私訊練習</button></div></div>`;
+    chatv.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ci=+b.dataset.c;render();});
+    chatv.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>aiStart(level,CHAT_AI[+b.dataset.i],CHAT_CHARS[ci]));
+    document.getElementById("cbk").onclick=chatHome;
+  };
+  render();
+}
+function fmtT(m){const d=Math.floor(m/1440),mm=m%1440;return (d>0?"隔天 ":"")+String(Math.floor(mm/60)).padStart(2,"0")+":"+String(mm%60).padStart(2,"0");}
+function tickT(add){CA.clock+=add;const c=document.getElementById("clock");if(c)c.textContent=fmtT(CA.clock);}
+function persona(scene,level,c,mood){
+  const adv=level==="adv";
+  return `你在一個社交練習程式裡，同時扮演兩個角色。全程使用台灣繁體中文。
+
+【角色一：${c.name}】使用者的${CHAT_PLACE}同學，同年齡的${CHAT_AUD}。
+個性：${c.style}
+今天的狀態（不要直接說出來，只讓它影響反應）：${mood}。
+- 這是手機私訊。打字像真實的台灣${CHAT_AUD}：口語、短句，有時候不加標點，偶爾用表情符號。
+- 常常一次連傳好幾則短訊息，用 messages 陣列，每則一句。可以傳貼圖：寫成「[貼圖] 貼圖內容」。
+- 有自己的生活：會在忙、會晚回、會換話題，不一定回答每個問題。
+- 如果對方回得太短、一直講自己的事、說教、評價、在還沒回時連傳、追問、或太快變得太親密 → 變冷淡、回得更短、更晚回，或找理由結束。
+- 如果對方接住話、問問題、長度適中、尊重節奏 → 越聊越熱絡。
+- 這是同學之間的一般對話，不是戀愛角色。如果對方說出讓人不舒服的話（評論身材、性暗示、強迫見面），要像真人一樣表示不舒服、拉開距離，絕不配合。
+${adv?"- 高階：訊號比較模糊，常用「哈哈」「再看看」「我先忙一下」，不直接說出感受，晚回的機率比較高。":"- 中級：訊號比較清楚，比較好讀。"}
+
+【delayMin】每回合決定隔幾分鐘才回：0～2 馬上回；5～40 在忙；60～600 很晚才看到。大部分回合 0～3，大約每三、四回合一次比較晚回。
+
+【角色二：教練】
+- 使用者有 ADHD 和亞斯特質，分析能力很好，但比較難讀出模糊的社交訊號。
+${adv?"- 高階：coach 一律空字串，suggestions 空陣列。":"- 中級：coach 一句回饋，60 字以內：一個做得好的地方，或一個可以調整的地方；如果對方的話裡有訊號（例如「哈哈」「我先去洗澡」），解釋它通常代表什麼。溫和具體，不說教。\n- suggestions 給 3 句可以回的話：一句很好、一句普通、一句有風險，順序打亂，不要標示。"}
+
+【情境】手機私訊。${scene.ai(c)}\n角色只知道上面寫到的事，不要編造沒發生過的共同回憶。
+
+【輸出】只輸出一個 JSON：{"messages":["第一則","第二則"],"delayMin":0,"coach":"","suggestions":[],"ended":false}
+如果角色在這一回合結束了對話（說要去忙、說晚安），ended 設為 true。`;
+}
+function aiStart(level,scene,c){
+  const mood=CHAT_MOODS[Math.floor(Math.random()*CHAT_MOODS.length)];
+  CA={level,scene,c,mood,log:[],ended:false,msgs:[],clock:scene.start,waits:{wait:0,double:0,away:0}};
+  chatShell(c.name,"");tickT(0);
+  CA.card=scene.card(c); cAdd(cardHTML(CA.card));
+  if(scene.herFirst){CA.msgs.push({role:"user",content:persona(scene,level,c,mood)+"\n\n對話開始。請角色傳出第一則訊息，delayMin 設為 0。"});aiTurn();}
+  else{CA.first=true;cAdd(`<div class="sys">換你先傳第一則訊息。</div>`);aiInput([]);}
+}
+async function aiTurn(){
+  try{
+    const r=await SAMPLE(CA.msgs,{cache:false});
+    let j;try{j=parseJ(r.text);}catch(e){j={messages:[r.text.trim()],delayMin:0,coach:"",suggestions:[],ended:false};}
+    if(!Array.isArray(j.messages))j.messages=[String(j.messages||"")];
+    j.delayMin=Math.max(0,Math.min(900,parseInt(j.delayMin)||0));
+    if(j.delayMin<=2)return aiDeliver(j,j.delayMin);
+    aiWait(j);
+  }catch(e){
+    cAdd(`<div class="sys">${e&&e.code==="rate_limited"?"太多人在用，等一下再試。":e&&e.code==="not_granted"?"沒有取得使用 Claude 的權限。":"連線出了問題。"}</div>`);
+    cdock().innerHTML=`<button class="btn" id="crt">重試</button>`;document.getElementById("crt").onclick=()=>{cdock().innerHTML="";aiTurn();};
+  }
+}
+async function aiWait(j){
+  cdock().innerHTML=`<span class="hint">現在 ${fmtT(CA.clock)}，${esc(CA.c.name)}還沒讀。你要怎麼做？</span>
+    <button class="choice" id="w1">等對方回（繼續看手機）</button><button class="choice" id="w2">再傳一則</button><button class="choice" id="w3">先去做別的事</button>`;cDockShow();
+  document.getElementById("w1").onclick=()=>{CA.waits.wait++;cdock().innerHTML="";aiDeliver(j,j.delayMin);};
+  document.getElementById("w3").onclick=()=>{CA.waits.away++;cdock().innerHTML="";cAdd(`<div class="sys">你去做了別的事。</div>`);aiDeliver(j,j.delayMin+25,"你沒有一直盯著手機，這是很好的習慣。");};
+  document.getElementById("w2").onclick=()=>{
+    CA.waits.double++;
+    cdock().innerHTML=`<div class="inrow"><textarea id="ctx" rows="1" placeholder="再傳一則…" aria-label="再傳一則"></textarea><button class="btn" id="cs2">送出</button></div>`;
+    const tx=document.getElementById("ctx");tx.focus();
+    document.getElementById("cs2").onclick=()=>{const v=tx.value.trim();if(!v)return;cdock().innerHTML="";cMsg("我",v);CA.log.push(["我（對方還沒讀時又傳）",v]);tickT(3);
+      CA.msgs[CA.msgs.length-1].content+=`\n（角色還沒讀，對方等不及又傳了一則：）\n${v}`;aiTurn();};
+  };
+}
+async function aiDeliver(j,mins,note){
+  tickT(mins); if(mins>2)cAdd(`<div class="sys">${fmtT(CA.clock)}</div>`);
+  CA.msgs.push({role:"assistant",content:JSON.stringify(j)});
+  cAdd(`<div class="sys" id="ctyping">${esc(CA.c.name)}輸入中…</div>`);await wait(700);document.getElementById("ctyping")?.remove();
+  for(const m of j.messages.filter(Boolean)){cMsg(CA.c.name,String(m).replace(/^\[貼圖\]\s*/,"（貼圖）"));CA.log.push([CA.c.name,String(m)]);await wait(500);}
+  if(CA.level==="mid"){if(note)cAdd(`<div class="coach"><b>教練</b>${esc(note)}</div>`);if(j.coach)cAdd(`<div class="coach"><b>教練</b>${esc(j.coach)}</div>`);}
+  if(j.ended){CA.ended=true;cAdd(`<div class="sys">${esc(CA.c.name)}結束了這段對話。</div>`);}
+  aiInput(CA.level==="mid"?(j.suggestions||[]):[]);
+}
+function aiInput(sugs){
+  if(CA.ended){cdock().innerHTML=`<button class="btn" id="cfin">看教練的完整回饋</button>`;cDockShow();document.getElementById("cfin").onclick=aiReport;return;}
+  cdock().innerHTML=`${sugs.length?`<span class="hint">提示（可以點來改，也可以自己打）：</span>${sugs.map((s,i)=>`<button class="choice sug" data-s="${esc(s)}">${esc(s)}</button>`).join("")}`:""}
+    <div class="inrow"><textarea id="ctx" rows="1" placeholder="輸入訊息…" aria-label="輸入訊息"></textarea><button class="btn" id="csend">送出</button></div>
+    <div class="row"><button class="btn ghost" id="cfin">結束對話，看回饋</button></div>`;cDockShow();
+  const tx=document.getElementById("ctx");
+  cdock().querySelectorAll(".sug").forEach(b=>b.onclick=()=>{tx.value=b.dataset.s;tx.focus();});
+  document.getElementById("csend").onclick=()=>{const v=tx.value.trim();if(!v)return;cdock().innerHTML="";cMsg("我",v);CA.log.push(["我",v]);tickT(1);
+    if(CA.first){CA.first=false;CA.msgs.push({role:"user",content:persona(CA.scene,CA.level,CA.c,CA.mood)+"\n\n對方傳來的第一則訊息是：\n"+v});}else CA.msgs.push({role:"user",content:v});
+    aiTurn();};
+  document.getElementById("cfin").onclick=aiReport;
+}
+async function aiReport(){
+  cdock().innerHTML="";
+  if(!CA.log.some(l=>l[0].startsWith("我"))){cAdd(`<div class="sys">還沒有聊天內容。</div>`);cdock().innerHTML=`<button class="btn" id="chm">回私訊練習</button>`;document.getElementById("chm").onclick=chatHome;return;}
+  cAdd(`<div class="sys" id="ctyping">教練整理回饋中…</div>`);
+  const prompt=`你是社交練習的教練。使用者有 ADHD 和亞斯特質，分析能力很好，但比較難讀出模糊的社交訊號。
+下面是他和同學「${CA.c.name}」的練習私訊。對方的個性：${CA.c.style}。對方今天的狀態：${CA.mood}。
+背景：${CA.scene.ai(CA.c)}他的目標：${CA.card.goal}。
+等待時的選擇：繼續等 ${CA.waits.wait} 次、先去做別的事 ${CA.waits.away} 次、對方還沒讀就又傳 ${CA.waits.double} 次。
+請用台灣繁體中文、溫和具體的語氣評估。只輸出 JSON：
+{"stars":1到5的整數,"good":["做得好的地方，最多3點"],"improve":["可以調整的地方，最多3點，每點附一句可以改成的說法"],"signals":["對方傳出的訊號和它通常代表的意思，最多3點"],"mood":"一句話說明對方今天的狀態怎麼影響反應，提醒他：對方的冷淡不一定是因為他"}
+對話：
+${CA.log.map(l=>`${l[0]}：${l[1]}`).join("\n")}`;
+  try{
+    const r=await SAMPLE(prompt,{cache:false});document.getElementById("ctyping")?.remove();
+    const j=parseJ(r.text);const st=Math.max(1,Math.min(5,parseInt(j.stars)||3));
+    cAdd(`<div class="rulecard"><span class="h">教練的回饋　${"★".repeat(st)}${"☆".repeat(5-st)}</span>
+      <small>等待時：繼續等 ${CA.waits.wait} 次・先去做別的事 ${CA.waits.away} 次・對方還沒讀就又傳 ${CA.waits.double} 次</small>
+      <b>做得好的地方</b><ul>${(j.good||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <b>可以調整的地方</b><ul>${(j.improve||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <b>對方傳出的訊號</b><ul>${(j.signals||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="povcard"><span class="h">揭曉・${esc(CA.c.name)}今天其實……</span>${esc(CA.mood)}。${esc(j.mood||"")}</div>`);
+  }catch(e){document.getElementById("ctyping")?.remove();cAdd(`<div class="sys">回饋整理失敗，可以再試一次。揭曉：${esc(CA.c.name)}今天${esc(CA.mood)}。</div>`);}
+  cdock().innerHTML=`<div class="row"><button class="btn" id="cre">同一個情境再聊一次</button><button class="btn ghost" id="chm">回私訊練習</button></div>`;cDockShow();
+  document.getElementById("cre").onclick=()=>aiStart(CA.level,CA.scene,CA.c);
+  document.getElementById("chm").onclick=chatHome;
+}
+
+/* ───── 偵探案件（高三）：讀書會筆記消失事件 ───── */
+const CASE={
+ no:"12-0115", title:"讀書會筆記消失事件",
+ story:[`學測前十天的早上 7:50，讀書會的共用雲端資料夾「讀書會筆記」不見了。裡面是五個人整理了三個月的重點，大家都打不開。`,`宛臻在群組第一個說：「一定是阿哲，他上週被趕走一直很不爽。」阿哲已讀不回。小安私訊你：「我不覺得是他。你可以查一下嗎？」`],
+ people:[["阿哲","上週在讀書會被當眾說「不讀就回家」，之後就沒來了。"],["宛臻","讀書會成員，成績很好，最近很焦慮，常常睡不著。"],["阿凱","讀書會成員，常常熬夜打電動。"],["小安","你最好的朋友，讀書會成員。"],["你","資料夾是你建立的，你是擁有者。"]],
+ sources:[
+{ name:"證物 1｜雲端的活動紀錄（你是擁有者才看得到）", items:[
+  {id:"h1",key:true,html:`<div class="shot"><div class="hd">活動紀錄｜讀書會筆記</div><div class="bd"><p><b>02:13</b>　一位編輯者<b>移動</b>了這個資料夾（從 iPad）</p><p>23:40　阿凱 編輯了「物理_電磁.docx」</p><p>21:05　小安 新增了「歷史_年表.pdf」</p></div></div>`,
+    text:"02:13 一位編輯者用 iPad「移動」了資料夾，不是「刪除」。",why:"紀錄寫的是「移動」，不是「刪除」。檔案沒有消失，只是被搬到某個人自己的雲端，其他人才打不開。只有「編輯者」才能移動，而且用的是 iPad。"},
+  {id:"h2",key:false,text:"23:40 阿凱還在編輯物理筆記。",html:`<p>23:40 阿凱還在改「物理_電磁.docx」。</p>`,why:"阿凱很晚還醒著，也是編輯者，看起來可疑。但這條只能證明他 23:40 在讀書，不能證明 02:13 是他。"}]},
+{ name:"證物 2｜資料夾的共用設定", items:[
+  {id:"h3",key:true,text:"阿哲上週退出後，權限被改成「檢視者」。宛臻、阿凱、小安是「編輯者」。",html:`<div class="shot"><div class="hd">共用設定</div><div class="bd"><p>你：擁有者</p><p>宛臻、阿凱、小安：<b>編輯者</b></p><p>阿哲：<b>檢視者</b>（上週五改的）</p></div></div>`,why:"阿哲上週就被改成只能看、不能動。檢視者沒辦法移動資料夾，所以不可能是他。最被懷疑的人，其實最不可能。"},
+  {id:"h4",key:false,text:"阿哲退出時說：「好，我以後不去了。」",lines:[["上週四","阿哲","好，我以後不去了"]],why:"這是大家懷疑他的原因：他有理由生氣。但有動機，不等於有能力做到。"}]},
+{ name:"證物 3｜讀書會群組「學測衝刺（5）」", items:[
+  {id:"h5",key:true,text:"01:58 宛臻：「睡不著，我來把筆記重新分類一下 📂」01:59 她收回了這則訊息。",lines:[["01:58","宛臻","睡不著，我來把筆記重新分類一下 📂"],["01:59","","宛臻收回了一則訊息"]],why:"她在 02:13 之前說要整理筆記，又馬上收回。收回只會從聊天室消失，如果有人當下看到、通知預覽有跳出來，就還是看得到。"},
+  {id:"h6",key:false,text:"07:52 宛臻第一個說：「一定是阿哲！」",lines:[["07:50","阿凱","筆記怎麼打不開？？"],["07:52","宛臻","一定是阿哲，他上週一直很不爽"]],why:"第一個大聲指認別人的人，可能真的這樣想，也可能很害怕。這條本身證明不了什麼，要跟其他證據一起看。"}]},
+{ name:"證物 4｜大家當晚的限動", items:[
+  {id:"h7",key:true,text:"02:20 宛臻的限動：iPad 螢幕上有一個新資料夾「整理中 ✨」，配字「失眠就來整理」。",html:`<p><span class="tm">02:20</span> <b>宛臻的限動</b></p><div class="shot"><div class="bd"><p>（照片）一台 <b>iPad</b>，螢幕上是雲端硬碟，看得到一個新資料夾「<b>整理中 ✨</b>」。</p><p>「失眠就來整理 🫠」</p></div></div>`,why:"移動資料夾的是 iPad，時間是 02:13。七分鐘後，宛臻用 iPad 拍了一個叫「整理中」的資料夾。"},
+  {id:"h8",key:false,text:"02:10 阿凱的限動：遊戲結算畫面「又輸了 🙃」。",html:`<p><span class="tm">02:10</span> <b>阿凱的限動</b>：手機遊戲的結算畫面，「又輸了 🙃」</p>`,why:"阿凱也醒著，但他在用手機打電動。紀錄上移動資料夾的是 iPad。"},
+  {id:"h9",key:false,text:"小安 23:00 就發了「晚安」。",html:`<p><span class="tm">23:00</span> <b>小安的限動</b>：「明天早八，晚安 😴」</p>`,why:"小安是編輯者，不過他很早就睡了，這條跟案子關係不大。"}]}
+ ],
+ hints:["紀錄上寫的是「刪除」還是「移動」？兩個意思差在哪裡？","誰有權限動這個資料夾？誰沒有？","02:13 是用什麼裝置動的？那時候誰在用那種裝置？"],
+ qs:[
+  {lab:"1. 是誰讓資料夾消失的？",ans:1,opts:["阿哲","宛臻","阿凱","小安","有人駭進來"]},
+  {lab:"2. 資料夾到底怎麼了？",ans:2,opts:["被永久刪除了","被複製一份後刪掉","被移到她自己的雲端，其他人才打不開，檔案都還在","被改成只有她能看"]},
+  {lab:"3. 為什麼會這樣？",ans:2,opts:["想讓大家考不好，自己比較有利","報復上週被趕走","半夜焦慮睡不著，想重新整理，不知道移動會讓大家打不開","被別人指使"]}],
+ timeline:[["上週四","阿哲在讀書會被當眾趕走，說「我以後不去了」。"],["上週五","阿哲的權限被改成檢視者。"],["01:58","宛臻睡不著，在群組說要重新分類筆記，一分鐘後收回。"],["02:13","她用 iPad 把整個資料夾移到自己的雲端「整理中」。"],["02:20","發了「失眠就來整理」的限動。"],["07:50","大家打不開資料夾。"],["07:52","宛臻慌了，第一個說是阿哲。"]],
+ actions:[
+  {t:"在群組貼出活動紀錄和限動，說是宛臻做的",res:["阿哲的嫌疑馬上洗清了。","但宛臻在群組被罵到退出，學測前十天都沒來學校。","阿凱私訊你：「其實她只要移回來就好了，有需要搞成這樣嗎？」"]},
+  {t:"私下找宛臻，跟她說檔案還在，陪她移回去，請她自己跟大家說",res:["宛臻聽到「檔案還在」時，哭了。","她把資料夾移回來，在群組說：「是我半夜亂動的，對不起，也對不起阿哲。」","有人還是有點不爽，但筆記回來了，阿哲也收到了道歉。"]},
+  {t:"請宛臻偷偷移回來，在群組只說「找到了，是設定問題」",res:["筆記很快就回來了，沒有人吵架。","但大家心裡還是覺得「可能是阿哲」，沒有人跟他道歉。","阿哲私訊你：「所以到底是誰？還是你們還是覺得是我？」"]}],
+ povWho:"宛臻",
+ pov:"那天凌晨兩點，宛臻又睡不著。她看著大家的筆記，覺得分類很亂，想說整理好大家會感謝她。她不知道「移動」到自己的雲端，別人就打不開了。早上看到群組一片混亂，她嚇壞了，腦中第一個跳出來的名字是阿哲。說出口的那一秒，她就後悔了，但已經收不回來。",
+ lessons:["不是每件事都有一個壞人。有時候只是有人做錯了一步，又太害怕不敢說。","先查紀錄，再生氣。「移動」跟「刪除」差很多，很多時候東西都還在。","最容易被懷疑的，常常是最近被排除的人。有動機不等於做得到。","第一個大聲指認別人的人，可能自己也很怕。","共用資料夾要定期備份，權限也要想清楚：誰可以改，誰只能看。","真相要說清楚，被冤枉的人才能得到道歉。但說的方式，可以留給犯錯的人一個台階。"]
+};
+
+/* ───── 偵探案件的引擎（案件／證物／線索本／推理） ───── */
+const casev=document.getElementById("casev");
+const CS={marked:new Set(),hints:0,answers:{},solved:false,action:null,tab:"case"};
+const CALL=Object.fromEntries(CASE.sources.flatMap(s=>s.items).map(e=>[e.id,e]));
+const CKEYS=CASE.sources.flatMap(s=>s.items).filter(e=>e.key).map(e=>e.id);
+function evHTML(e){return e.html||`<div class="clines">${e.lines.map(l=>`<div><span class="tm">${l[0]}</span> <b>${esc(l[1])}</b> ${esc(l[2])}</div>`).join("")}</div>`;}
+function caseHome(){caseGo(CS.tab);}
+function caseGo(v){
+  CS.tab=v;
+  const tabs=[["case","案件"],["ev","證物"],["note","線索本 "+CS.marked.size],["solve","推理"]];
+  casev.innerHTML=`<nav class="ctabs" role="tablist">${tabs.map(t=>`<button class="ctab" role="tab" data-v="${t[0]}" aria-selected="${t[0]===v}">${t[1]}</button>`).join("")}</nav><div class="intro" id="cview"></div>${helpHTML()}`;
+  casev.querySelectorAll(".ctab").forEach(b=>b.onclick=()=>caseGo(b.dataset.v));
+  ({case:cCase,ev:cEv,note:cNote,solve:cSolve})[v](document.getElementById("cview"));
+  window.scrollTo(0,0);
+}
+function cCase(V){
+  V.innerHTML=`<span class="stamp">案件編號 ${esc(CASE.no)}</span><h1>${esc(CASE.title)}</h1>${CASE.story.map(p=>`<p style="color:var(--ink)">${p}</p>`).join("")}
+  <ul class="list">${CASE.people.map(p=>`<li><span>${esc(p[0])}</span>${esc(p[1])}</li>`).join("")}</ul>
+  <p>怎麼玩：到「證物」翻看資料，把有用的標記成線索。覺得想通了，就到「推理」回答三個問題。看起來最可疑的人，不一定是做的人。</p>
+  <div class="row"><button class="btn" id="cst">開始調查</button></div>`;
+  document.getElementById("cst").onclick=()=>caseGo("ev");
+}
+function cEv(V){
+  V.innerHTML=`<h2>證物</h2><p>點開每一份證物。覺得有用的，就按「標記線索」。</p>`+CASE.sources.map(s=>`<details class="src"><summary>${esc(s.name)}</summary><div class="sbody">${s.items.map(e=>`<div class="evi${CS.marked.has(e.id)?" marked":""}" id="ev-${e.id}">${evHTML(e)}<button class="mark" data-id="${e.id}" aria-pressed="${CS.marked.has(e.id)}">${CS.marked.has(e.id)?"已標記":"標記線索"}</button></div>`).join("")}</div></details>`).join("");
+  V.querySelectorAll(".mark").forEach(b=>b.onclick=()=>{const id=b.dataset.id;CS.marked.has(id)?CS.marked.delete(id):CS.marked.add(id);const on=CS.marked.has(id);b.setAttribute("aria-pressed",on);b.textContent=on?"已標記":"標記線索";document.getElementById("ev-"+id).classList.toggle("marked",on);casev.querySelector('.ctab[data-v="note"]').textContent="線索本 "+CS.marked.size;});
+}
+function cNote(V){
+  const ids=[...CS.marked];
+  V.innerHTML=`<h2>線索本</h2>`+(ids.length?`<ul class="list">${ids.map(id=>`<li>${esc(CALL[id].text)}</li>`).join("")}</ul>`:`<p>還沒有標記任何線索。到「證物」把有用的資料標記起來。</p>`)+
+   `<div class="special"><b>卡住了嗎？</b> 你還有 ${CASE.hints.length-CS.hints} 次提示。${CASE.hints.slice(0,CS.hints).map((h,i)=>`<p style="color:var(--ink)">提示 ${i+1}：${esc(h)}</p>`).join("")}${CS.hints<CASE.hints.length?`<div class="row"><button class="btn ghost" id="chint">看下一個提示</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="csolve">去推理</button></div>`;
+  const h=document.getElementById("chint");if(h)h.onclick=()=>{CS.hints++;cNote(V);};
+  document.getElementById("csolve").onclick=()=>caseGo("solve");
+}
+function cSolve(V){
+  if(CS.solved)return cResult(V);
+  const all=()=>CASE.qs.every((q,i)=>CS.answers[i]!==undefined);
+  V.innerHTML=`<h2>推理</h2><p>三題都回答後，提交推理。提交後就不能改了。</p>`+CASE.qs.map((q,qi)=>`<div class="slot"><span class="lab">${esc(q.lab)}</span>${q.opts.map((o,i)=>`<button class="pick" data-q="${qi}" data-i="${i}" aria-pressed="${CS.answers[qi]===i}">${esc(o)}</button>`).join("")}</div>`).join("")+`<div class="row"><button class="btn" id="csub" ${all()?"":"disabled"}>提交推理</button></div>`;
+  V.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{CS.answers[+b.dataset.q]=+b.dataset.i;V.querySelectorAll(`.pick[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("csub").disabled=!all();});
+  document.getElementById("csub").onclick=()=>{CS.solved=true;cResult(V);};
+}
+function cResult(V){
+  const correct=CASE.qs.filter((q,i)=>CS.answers[i]===q.ans).length, keyFound=CKEYS.filter(k=>CS.marked.has(k)).length, noise=[...CS.marked].filter(k=>!CKEYS.includes(k)).length;
+  const rank=correct===3&&keyFound>=CKEYS.length-1&&CS.hints===0?"名偵探":correct===3?"可靠的偵探":correct>=1?"見習偵探":"菜鳥偵探";
+  V.innerHTML=`<h2>推理結果</h2><div class="special"><span class="rank">${rank}</span><p style="color:var(--ink)">答對 ${correct}/3 題・找到 ${keyFound}/${CKEYS.length} 條關鍵線索・用了 ${CS.hints} 次提示${noise?`・另外標了 ${noise} 條干擾資料`:""}</p></div>
+  ${CASE.qs.map((q,qi)=>`<div class="slot"><span class="lab">${esc(q.lab)}</span>${q.opts.map((o,i)=>`<div class="pick ${i===q.ans?"good":(CS.answers[qi]===i?"weak":"")}">${esc(o)}${i===q.ans?"　✓":(CS.answers[qi]===i?"　（你的答案）":"")}</div>`).join("")}</div>`).join("")}
+  <h2>真相時間軸</h2><ul class="list">${CASE.timeline.map(t=>`<li><span>${t[0]}</span>${esc(t[1])}</li>`).join("")}</ul>
+  <h2>每條線索的意義</h2><ul class="list">${CASE.sources.flatMap(s=>s.items).map(e=>`<li><span>${e.key?"關鍵":"干擾"}</span>${esc(e.why)}</li>`).join("")}</ul>
+  <h2>知道真相之後，你要怎麼做？</h2><p>三個做法都說得通，也都有代價。</p>
+  <div class="slot" id="cacts">${CASE.actions.map((a,i)=>`<button class="pick" data-i="${i}" aria-pressed="${CS.action===i}">${esc(a.t)}</button>`).join("")}</div><div id="cactres"></div>`;
+  V.querySelectorAll("#cacts .pick").forEach(b=>b.onclick=()=>{CS.action=+b.dataset.i;cAction(V);});
+  if(CS.action!==null)cAction(V);
+}
+function cAction(V){
+  V.querySelectorAll("#cacts .pick").forEach((b,i)=>b.setAttribute("aria-pressed",i===CS.action));
+  const a=CASE.actions[CS.action];
+  document.getElementById("cactres").innerHTML=`<ul class="list">${a.res.map((r,i)=>`<li><span>${["當天","隔天","一週後"][i]}</span>${esc(r)}</li>`).join("")}</ul>
+  <p><small>可以點其他做法，比較看看結果。</small></p>
+  <div class="povcard"><span class="h">換位視角・${esc(CASE.povWho)}那邊</span>${esc(CASE.pov)}</div>
+  <h2>這個案子教我們的事</h2><ul class="list rules">${CASE.lessons.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+  <div class="row"><button class="btn ghost" id="crep">重新調查</button></div>`;
+  document.getElementById("crep").onclick=()=>{CS.marked.clear();CS.hints=0;CS.answers={};CS.solved=false;CS.action=null;caseGo("case");};
+}
+/* ───── 三個模組的切換 ───── */
+function modGo(m){
+  document.querySelectorAll(".modnav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));
+  ["phone","chatv","casev"].forEach(id=>document.getElementById(id).hidden=(id!==({fog:"phone",chat:"chatv",case:"casev"})[m]));
+  if(m==="chat"&&!chatv.innerHTML)chatHome();
+  if(m==="case"&&!casev.innerHTML)caseHome();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".modnav button").forEach(b=>b.onclick=()=>modGo(b.dataset.m));
+
 intro();
 </script>
 </body>
