@@ -902,7 +902,7 @@ function ending(){
   document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cpmsg");try{await navigator.clipboard.writeText(PROMPT);m.textContent="已複製";}catch(e){m.textContent="無法自動複製，請長按上面的文字複製";}};
   document.getElementById("again").onclick=intro;
 }
-const TITLE_TXT='${TITLE}';
+const TITLE_TXT=TITLE;
 const INTRO_HTML=`${INTRO}`;
 const NEXT_REPAIR=REPAIR.label?"進入"+REPAIR.label+"：修補關":"進入第 7 天：修補關";
 const NEXT_LABEL=(ev,next)=>ev.label?"下一個時刻":next.day===ev.day?"同一天，稍晚":"下一天";
